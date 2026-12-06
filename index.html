@@ -59,17 +59,6 @@
     .nav-link { transition: color 0.2s; }
     .nav-link:hover, .nav-link.active { color: #86efac; }
 
-    /* Audio de YouTube oculto */
-    .youtube-audio {
-      position: absolute;
-      left: -9999px;
-      top: 0;
-      width: 200px;
-      height: 200px;
-      opacity: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
 
     /* Separador entre secciones */
     .divider { height: 1px; background: linear-gradient(to right, transparent, rgba(74, 222, 128, 0.25), transparent); }
@@ -105,7 +94,6 @@
 
       <div class="hidden gap-6 text-xs uppercase tracking-wider md:flex">
         <a href="#portada" class="nav-link">Inicio</a>
-        <a href="#media" class="nav-link">Galería</a>
         <a href="#indicadores" class="nav-link">Indicadores</a>
         <a href="#consejos" class="nav-link">Consejos</a>
         <a href="#ideas" class="nav-link">Ideas</a>
@@ -118,7 +106,6 @@
 
     <div id="mobile-menu" class="hidden flex-col gap-3 px-4 pb-4 text-xs uppercase tracking-wider md:hidden">
       <a href="#portada" class="nav-link">Inicio</a>
-      <a href="#media" class="nav-link">Galería</a>
       <a href="#indicadores" class="nav-link">Indicadores</a>
       <a href="#consejos" class="nav-link">Consejos</a>
       <a href="#ideas" class="nav-link">Ideas</a>
@@ -129,10 +116,7 @@
   <header
     id="portada"
     class="relative flex min-h-screen w-full items-center justify-center px-6 text-center"
-    style="background:
-      linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.9)),
-      radial-gradient(at 50% 80%, rgba(10,31,10,0.9), rgba(0,0,0,0.9)),
-      url('https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=1600') center / cover no-repeat #000;"
+    style="background: radial-gradient(at 50% 80%, rgb(10, 31, 10), rgb(0, 0, 0));"
   >
     <div class="fade-in max-w-3xl">
       <p class="mb-6 text-xs uppercase tracking-[0.3em] text-green-300 opacity-80">
@@ -147,90 +131,17 @@
         Movilidad, reutilización y cuidado del entorno: descubre cómo nuestra comunidad construye un campus más sustentable.
       </p>
 
-      <a href="#media" class="inline-block rounded-full bg-green-500 px-8 py-3 text-sm font-semibold uppercase tracking-wider text-black transition-transform hover:scale-105">
+      <a href="#indicadores" class="inline-block rounded-full bg-green-500 px-8 py-3 text-sm font-semibold uppercase tracking-wider text-black transition-transform hover:scale-105">
         Explorar
       </a>
     </div>
 
-    <a href="#media" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-green-300/70 hover:text-green-300" aria-label="Bajar a la galería">
+    <a href="#indicadores" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-green-300/70 hover:text-green-300" aria-label="Bajar a los indicadores">
       <i data-lucide="arrow-down" class="bounce h-6 w-6"></i>
     </a>
   </header>
 
   <main>
-    <!-- Galería -->
-    <section id="media" class="relative w-full overflow-hidden bg-black px-6 py-20">
-      <div class="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-green-500/10 blur-3xl"></div>
-
-      <div class="relative mx-auto max-w-6xl">
-        <h2 class="font-display reveal mb-4 text-center text-2xl font-bold text-green-50 md:text-4xl">Galería de sustentabilidad</h2>
-        <p class="reveal mx-auto mb-10 max-w-xl text-center text-gray-400">
-          Movilidad activa, reutilización y espacios verdes en nuestra comunidad.
-        </p>
-
-        <!-- Audio de YouTube (oculto) -->
-        <div class="youtube-audio"><div id="youtube-player"></div></div>
-
-        <!-- Controles de audio -->
-        <div class="mb-10 flex flex-wrap items-center justify-center gap-4">
-          <button id="audio-play" class="flex items-center gap-2 rounded-full border border-green-400/40 px-4 py-2 text-xs uppercase tracking-wider text-green-300 transition hover:bg-green-400/10">
-            <i data-lucide="play" class="h-4 w-4"></i><span>Música ambiente</span>
-          </button>
-
-          <button id="audio-pause" class="hidden items-center gap-2 rounded-full border border-green-400/40 px-4 py-2 text-xs uppercase tracking-wider text-green-300 transition hover:bg-green-400/10">
-            <i data-lucide="pause" class="h-4 w-4"></i><span>Pausar</span>
-          </button>
-
-          <button id="audio-mute" class="rounded-full border border-white/20 px-3 py-2 text-xs transition hover:bg-white/5" aria-label="Silenciar">
-            <i data-lucide="volume-2" class="h-4 w-4"></i>
-          </button>
-
-          <input id="audio-volume" type="range" min="0" max="100" value="50" class="w-32 accent-green-500" aria-label="Volumen">
-        </div>
-
-        <!-- Mosaico -->
-        <div class="grid auto-rows-[220px] grid-cols-1 gap-3 sm:grid-cols-2 md:auto-rows-[240px] md:grid-cols-3">
-          <button type="button" class="gallery-item group reveal relative overflow-hidden rounded-xl bg-neutral-900 md:col-span-2 md:row-span-2" data-caption="Movilidad activa">
-            <img class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy"
-              src="https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Personas en bicicleta en campus universitario">
-          </button>
-
-          <button type="button" class="gallery-item group reveal relative overflow-hidden rounded-xl bg-neutral-900" data-caption="Trabajo en comunidad" data-d="100">
-            <img class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy"
-              src="https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Estudiantes colaborando en espacio verde">
-          </button>
-
-          <button type="button" class="gallery-item group reveal relative overflow-hidden rounded-xl bg-neutral-900" data-caption="Reutilización" data-d="200">
-            <img class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy"
-              src="https://images.pexels.com/photos/802221/pexels-photo-802221.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Termo reutilizable con café">
-          </button>
-
-          <button type="button" class="gallery-item group reveal relative overflow-hidden rounded-xl bg-neutral-900" data-caption="Caminar la ciudad">
-            <img class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy"
-              src="https://images.pexels.com/photos/1550337/pexels-photo-1550337.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Persona caminando por parque urbano">
-          </button>
-
-          <button type="button" class="gallery-item group reveal relative overflow-hidden rounded-xl bg-neutral-900" data-caption="Reciclaje en el campus" data-d="100">
-            <img class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy"
-              src="https://images.pexels.com/photos/3735218/pexels-photo-3735218.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Contenedores de reciclaje en campus">
-          </button>
-
-          <button type="button" class="gallery-item group reveal relative overflow-hidden rounded-xl bg-neutral-900" data-caption="Proyectos sustentables" data-d="200">
-            <img class="h-full w-full object-cover transition duration-700 group-hover:scale-110" loading="lazy"
-              src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800"
-              alt="Equipo trabajando en proyecto sustentable">
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <div class="divider"></div>
-
     <!-- Indicadores -->
     <section id="indicadores" class="relative w-full overflow-hidden bg-neutral-950 px-6 py-20">
       <div class="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-green-500/10 blur-3xl"></div>
@@ -285,9 +196,9 @@
             <i data-lucide="arrow-up-right" class="absolute right-4 top-4 h-4 w-4 text-green-300/50 transition group-hover:text-green-300"></i>
             <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-400/10 text-green-300"><i data-lucide="beef" class="h-6 w-6"></i></div>
             <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-green-300">Nunca come carne roja</p>
-            <div class="font-display text-5xl font-bold text-green-300" data-target="25" data-dec="0" data-suffix="%">25%</div>
+            <div class="font-display text-5xl font-bold text-green-300" data-target="18.8" data-dec="1" data-suffix="%">18.8%</div>
             <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-              <div class="h-full w-0 rounded-full bg-gradient-to-r from-green-600 to-green-300 transition-all duration-[1400ms] ease-out" data-w="25"></div>
+              <div class="h-full w-0 rounded-full bg-gradient-to-r from-green-600 to-green-300 transition-all duration-[1400ms] ease-out" data-w="18.8"></div>
             </div>
           </a>
 
@@ -389,19 +300,8 @@
 
   <!-- Footer -->
   <footer class="w-full border-t border-white/10 bg-black px-6 py-8 text-center">
-    <p class="text-xs text-gray-400">Universidad de la Comunicación · Proyecto de sustentabilidad · Contenido de muestra</p>
+    <p class="text-xs text-gray-400">Universidad de la Comunicación · Proyecto de sustentabilidad · Datos de 16 encuestas aplicadas en la UC</p>
   </footer>
-
-  <!-- Lightbox -->
-  <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/90 p-4" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
-    <button id="lightbox-close" class="absolute right-4 top-4 rounded-full bg-white/10 p-2 hover:bg-white/20" aria-label="Cerrar">
-      <i data-lucide="x" class="h-5 w-5"></i>
-    </button>
-    <figure class="max-h-full max-w-4xl">
-      <img id="lightbox-img" class="max-h-[80vh] w-auto rounded-lg object-contain" alt="">
-      <figcaption id="lightbox-caption" class="mt-3 text-center text-sm text-gray-300"></figcaption>
-    </figure>
-  </div>
 
   <!-- Volver arriba -->
   <a id="to-top" href="#portada" aria-label="Volver arriba"
@@ -411,9 +311,6 @@
 
   <!-- Mensaje flotante -->
   <div id="toast" class="fixed bottom-6 left-1/2 z-50 hidden -translate-x-1/2 rounded-full bg-green-500 px-6 py-3 text-sm font-medium text-black shadow-lg"></div>
-
-  <!-- API de YouTube -->
-  <script src="https://www.youtube.com/iframe_api"></script>
 
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -515,110 +412,6 @@
       toTop.classList.toggle('hidden', !show);
       toTop.classList.toggle('flex', show);
     }, { passive: true });
-
-    // Lightbox
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
-
-    function openLightbox(src, alt, caption) {
-      lightboxImg.src = src;
-      lightboxImg.alt = alt || '';
-      lightboxCaption.textContent = caption || '';
-      lightbox.classList.remove('hidden');
-      lightbox.classList.add('flex');
-      document.getElementById('lightbox-close').focus();
-    }
-
-    function closeLightbox() {
-      lightbox.classList.add('hidden');
-      lightbox.classList.remove('flex');
-      lightboxImg.src = '';
-    }
-
-    document.querySelectorAll('.gallery-item').forEach(item => {
-      const img = item.querySelector('img');
-
-      const caption = document.createElement('div');
-      caption.className = 'pointer-events-none absolute inset-x-0 bottom-0 translate-y-2 bg-gradient-to-t from-black/80 to-transparent p-4 text-left opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100';
-      caption.innerHTML = '<p class="text-sm font-medium"></p>';
-      caption.firstChild.textContent = item.dataset.caption;
-      item.appendChild(caption);
-
-      item.setAttribute('aria-label', 'Ampliar: ' + item.dataset.caption);
-      item.addEventListener('click', () => {
-        openLightbox(img.src.replace('w=800', 'w=1600'), img.alt, item.dataset.caption);
-      });
-    });
-
-    lightbox.addEventListener('click', event => {
-      if (event.target === lightbox) closeLightbox();
-    });
-    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeLightbox();
-    });
-
-    // Reproductor de YouTube solo para audio
-    let player;
-    let isMuted = false;
-
-    const playBtn = document.getElementById('audio-play');
-    const pauseBtn = document.getElementById('audio-pause');
-    const muteBtn = document.getElementById('audio-mute');
-    const volumeSlider = document.getElementById('audio-volume');
-
-    function onYouTubeIframeAPIReady() {
-      player = new YT.Player('youtube-player', {
-        videoId: 'xNN7iTA57jM',
-        playerVars: { autoplay: 0, controls: 0, disablekb: 1, modestbranding: 1, rel: 0, playsinline: 1 },
-        events: { onReady: event => event.target.setVolume(50) }
-      });
-    }
-
-    function setMuteIcon(muted) {
-      muteBtn.innerHTML = '<i data-lucide="' + (muted ? 'volume-x' : 'volume-2') + '" class="h-4 w-4"></i>';
-      lucide.createIcons();
-    }
-
-    playBtn.addEventListener('click', () => {
-      if (!player) return;
-      player.unMute();
-      player.setVolume(Number(volumeSlider.value));
-      player.playVideo();
-      playBtn.classList.add('hidden');
-      pauseBtn.classList.remove('hidden');
-      pauseBtn.classList.add('flex');
-    });
-
-    pauseBtn.addEventListener('click', () => {
-      if (!player) return;
-      player.pauseVideo();
-      pauseBtn.classList.add('hidden');
-      pauseBtn.classList.remove('flex');
-      playBtn.classList.remove('hidden');
-    });
-
-    muteBtn.addEventListener('click', () => {
-      if (!player) return;
-      isMuted = !isMuted;
-      if (isMuted) {
-        player.mute();
-      } else {
-        player.unMute();
-        player.setVolume(Number(volumeSlider.value));
-      }
-      setMuteIcon(isMuted);
-    });
-
-    volumeSlider.addEventListener('input', () => {
-      if (!player) return;
-      const volume = Number(volumeSlider.value);
-      player.setVolume(volume);
-      isMuted = volume === 0;
-      if (isMuted) player.mute(); else player.unMute();
-      setMuteIcon(isMuted);
-    });
 
     // Nube de palabras interactiva
     const answers = [

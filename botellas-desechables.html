@@ -48,6 +48,15 @@
     .fx { border: 1px solid rgba(255, 255, 255, 0.1); transition: border-color 0.5s, background-color 0.5s; }
     .fx.on { border-color: rgba(239, 68, 68, 0.55); background: rgba(127, 29, 29, 0.18); }
 
+    .rv { position: absolute; width: 64px; height: 64px; padding: 0; background: none; border: 0; cursor: pointer; transform: translate(-50%, -50%); animation: rvfloat var(--t, 4s) ease-in-out infinite alternate; transition: filter 0.2s; }
+    .rv svg { width: 100%; height: 100%; display: block; }
+    .rv:hover, .rv:focus-visible, .rv.sel { filter: drop-shadow(0 0 10px #4ade80); outline: none; }
+    .rv.seen svg { opacity: 0.6; }
+    .rv.seen::after { content: '✓'; position: absolute; right: -4px; top: -4px; width: 20px; height: 20px; border-radius: 9999px; background: #4ade80; color: #052e16; font-size: 12px; font-weight: 800; line-height: 20px; text-align: center; }
+    @keyframes rvfloat { from { transform: translate(-50%, -50%) translate(-14px, 0) rotate(-5deg); } to { transform: translate(-50%, -50%) translate(14px, -8px) rotate(5deg); } }
+    .wave { animation: wavemove 7s linear infinite; }
+    @keyframes wavemove { to { transform: translateX(-100px); } }
+
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
@@ -120,25 +129,37 @@
         <div id="bars-who" class="reveal space-y-6"></div>
         <div id="stats-who" class="mt-10 grid gap-4 sm:grid-cols-3"></div>
 
-        <h3 class="reveal mb-5 mt-14 font-bold text-green-100">¿Cuál es tu sexo?</h3>
-        <div id="bars-sex" class="reveal space-y-6"></div>
 
         <h3 class="reveal mb-5 mt-14 font-bold text-green-100">¿Qué edad tienes?</h3>
         <div id="bars-age" class="reveal space-y-6"></div>
 
-        <h3 class="reveal mb-5 mt-14 font-bold text-green-100">¿En qué carrera estás?</h3>
-        <div id="bars-career" class="reveal space-y-6"></div>
-        <p class="reveal mt-4 text-xs text-gray-400">Los porcentajes de carrera suman 112.7% (18 menciones entre 16 personas), así que parece que se podía marcar más de una opción.</p>
         <div id="stats-profile" class="mt-10 grid gap-4 sm:grid-cols-3"></div>
 
         <div class="reveal mt-10 space-y-4 rounded-2xl border border-white/10 bg-neutral-950 p-6 text-sm leading-relaxed text-gray-300">
           <p class="font-bold text-green-100">Cómo leer el 38 con esta población</p>
           <p><strong>Por puesto o año:</strong> 12 de las 16 respuestas son de docentes (6) y de estudiantes de 4.º año (6). No respondió nadie de 1.er año ni del personal administrativo, y de 2.º, 3.er año y posgrado hay 4 personas en total.</p>
-          <p><strong>Por perfil:</strong> 9 hombres y 7 mujeres. 9 de 16 tienen entre 18 y 24 años, 2 entre 25 y 30 y 5 más de 30; nadie es menor de 18. 12 de 16 son de Comunicación social, y 5 de las 11 opciones de carrera (como Publicidad, Cine o Periodismo) no tuvieron ninguna respuesta.</p>
-          <p>Por eso el 38 describe sobre todo a docentes y estudiantes avanzados de Comunicación social, y no sabemos cómo usan las botellas y bolsas otras carreras, el primer año o el personal administrativo.</p>
+          <p><strong>Por edad:</strong> 9 de 16 tienen entre 18 y 24 años, 2 entre 25 y 30 y 5 más de 30; nadie es menor de 18.</p>
+          <p>Por eso el 38 describe sobre todo a docentes y estudiantes avanzados, y no sabemos cómo usan las botellas y bolsas el primer año o el personal administrativo.</p>
           <p>No tenemos el cruce (cuántas botellas usa cada grupo), así que <strong>no se puede decir qué grupo usa más</strong>. Si lo tienes, sería el siguiente dato para agregar.</p>
           <p>Tampoco podemos extrapolar a toda la universidad: no sabemos cuántas personas la forman ni cómo se eligió a quienes respondieron.</p>
         </div>
+      </div>
+    </section>
+
+    <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
+
+    <!-- Juego: el río -->
+    <section id="rio" class="relative w-full overflow-hidden bg-neutral-950 px-6 py-20">
+      <div class="mx-auto max-w-5xl">
+        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">El río de las botellas: ¿por qué México toma tanta agua embotellada?</h2>
+        <p class="reveal mx-auto mb-3 max-w-2xl text-center text-sm text-gray-400">Toca cada objeto que flota en el río y descubre datos reales sobre el agua embotellada, el miedo al agua del grifo y los desechables en México.</p>
+        <p class="reveal mx-auto mb-8 max-w-2xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> huella hídrica (el agua que se compra para beber) y huella de residuos plásticos del agua embotellada.</p>
+
+        <div id="river" class="reveal relative mx-auto h-[360px] max-w-4xl overflow-hidden rounded-2xl border border-sky-400/20">
+          <svg id="river-art" class="absolute inset-0 h-full w-full" viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true"></svg>
+        </div>
+        <p id="river-progress" class="reveal mt-4 text-center text-sm text-green-200" aria-live="polite">Descubriste 0 de 6 objetos.</p>
+        <div id="river-info" class="reveal mx-auto mt-4 max-w-3xl rounded-2xl border border-sky-400/20 bg-black p-6 text-sm leading-relaxed text-gray-300" aria-live="polite">Toca una botella del río para empezar.</div>
       </div>
     </section>
 
@@ -189,6 +210,7 @@
 
         <div id="exp-info" class="reveal mx-auto mt-6 max-w-3xl rounded-2xl border border-green-400/20 bg-black p-5 text-sm leading-relaxed text-gray-300" aria-live="polite">Toca una pieza para ver su material.</div>
         <div id="exp-table" class="reveal mx-auto mt-6 max-w-3xl overflow-x-auto"></div>
+        <p class="reveal mx-auto mt-4 max-w-3xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> huella de materiales y de residuos plásticos (de qué está hecho cada objeto y cuánto material lleva).</p>
       </div>
     </section>
 
@@ -230,7 +252,7 @@
 
         <h3 class="font-display reveal mb-6 mt-14 text-center text-xl font-bold text-green-100 md:text-2xl">Cómo afecta al planeta</h3>
         <div id="pl-fx" class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"></div>
-        <p class="reveal mt-4 text-center text-xs text-gray-400">Las barras y el color son ilustrativos. Las cifras de efectos son estimaciones globales de la ONU, no se reparten por botella.</p>
+        <p class="reveal mt-4 text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> huella de residuos plásticos (cuántos envases de un solo uso se acumulan en un año). Las barras y el color son ilustrativos. Las cifras de efectos son estimaciones globales de la ONU, no se reparten por botella.</p>
       </div>
     </section>
 
@@ -308,28 +330,11 @@
       { label: '1.er año', w: 0, text: pc(0, 0), color: '#6b7280' },
       { label: 'Administrativos', w: 0, text: pc(0, 0), color: '#6b7280' }
     ]);
-    renderBars('bars-sex', [
-      { label: 'Hombre', w: 56.3, text: pc(56.3, 9), color: '#38bdf8' },
-      { label: 'Mujer', w: 43.8, text: pc(43.8, 7), color: '#f472b6' }
-    ]);
     renderBars('bars-age', [
       { label: '18 a 24 años', w: 56.3, text: pc(56.3, 9), color: '#4ade80' },
       { label: 'Más de 30 años', w: 31.3, text: pc(31.3, 5), color: '#a78bfa' },
       { label: '25 a 30 años', w: 12.5, text: pc(12.5, 2), color: '#fbbf24' },
       { label: 'Menos de 18 años', w: 0, text: pc(0, 0), color: '#6b7280' }
-    ]);
-    renderBars('bars-career', [
-      { label: 'Comunicación social', w: 75, text: pc(75, 12), color: '#38bdf8' },
-      { label: 'Mercadotecnia y análisis del consumidor', w: 12.5, text: pc(12.5, 2), color: '#fbbf24' },
-      { label: 'Comunicación y gestión de la cultura y de las artes', w: 6.3, text: pc(6.3, 1), color: '#4ade80' },
-      { label: 'Comunicación visual', w: 6.3, text: pc(6.3, 1), color: '#f472b6' },
-      { label: 'Comunicación organizacional', w: 6.3, text: pc(6.3, 1), color: '#a78bfa' },
-      { label: 'Posgrado', w: 6.3, text: pc(6.3, 1), color: '#2dd4bf' },
-      { label: 'Comunicación e inteligencia artificial', w: 0, text: pc(0, 0), color: '#6b7280' },
-      { label: 'Publicidad', w: 0, text: pc(0, 0), color: '#6b7280' },
-      { label: 'Cine', w: 0, text: pc(0, 0), color: '#6b7280' },
-      { label: 'Periodismo', w: 0, text: pc(0, 0), color: '#6b7280' },
-      { label: 'Animación', w: 0, text: pc(0, 0), color: '#6b7280' }
     ]);
     renderBars('bars-compare', [
       { label: 'Mundo (botellas de plástico)', w: 32, text: '≈ 64', color: '#38bdf8' },
@@ -358,9 +363,9 @@
     ]);
 
     statCards('stats-profile', [
-      { v: '56.3%', t: 'son hombres (9 de 16) y 43.8% mujeres (7 de 16)', i: 'users-round' },
-      { v: '9 de 16', t: 'tienen entre 18 y 24 años; 5 más de 30', i: 'cake' },
-      { v: '12 de 16', t: 'son de Comunicación social', i: 'book-open' }
+      { v: '9 de 16', t: 'tienen entre 18 y 24 años', i: 'cake' },
+      { v: '5 de 16', t: 'tienen más de 30 años', i: 'user-round' },
+      { v: '0 de 16', t: 'son menores de 18 años', i: 'baby' }
     ]);
 
     // ===== Información oficial =====
@@ -392,7 +397,7 @@
     // ===== Matices =====
     [
       { i: 'users', t: 'Una muestra pequeña y sesgada', b:
-        '<p>12 de 16 respuestas son de docentes y estudiantes de 4.º año, 12 de 16 son de Comunicación social (75%), 9 son hombres y 9 tienen entre 18 y 24 años. No hay nadie de 1.er año ni administrativos, ni de 5 de las 11 carreras. El 38 describe a quienes respondieron, no a la universidad. Además, la encuesta agrupa botellas y bolsas y mide por rangos, así que el total es una estimación.</p>' },
+        '<p>12 de 16 respuestas son de docentes y estudiantes de 4.º año, y 9 de 16 tienen entre 18 y 24 años. No hay nadie de 1.er año ni administrativos. El 38 describe a quienes respondieron, no a la universidad. Además, la encuesta agrupa botellas y bolsas y mide por rangos, así que el total es una estimación.</p>' },
       { i: 'split', t: 'Botellas y bolsas no son lo mismo', b:
         '<p>Las botellas desechables suelen ser de PET con tapa de polipropileno; las bolsas, de polietileno. Sus cifras mundiales, su impacto y las leyes que las regulan son distintos. En la CDMX las bolsas de un solo uso están prohibidas desde 2020, pero las botellas no están en la lista de productos prohibidos.</p>' },
       { i: 'recycle', t: '¿Y el reciclaje?', b:
@@ -629,6 +634,82 @@
     let rz = 0;
     window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { sizePlanet(); kick(); }, 150); });
 
+    // ===== Juego: el río de las botellas =====
+    (function () {
+      const SV = c => '<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' + c + '</svg>';
+      const ITEMS = [
+        { id: 'pet', name: 'Botella PET de 600 ml', x: 9, y: 50, t: 4.2,
+          svg: SV('<rect x="26" y="4" width="12" height="7" rx="2" fill="#e5e7eb"/><path d="M27 11h10v7c0 5 8 8 8 16v22a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V34c0-8 8-11 8-16z" fill="rgba(147,197,253,.75)" stroke="#bfdbfe" stroke-width="2"/><rect x="19" y="32" width="26" height="14" fill="#f97316" opacity=".9"/>'),
+          facts: [
+            ['México genera más de 9 mil millones de botellas de PET al año, unas 200 por persona, y está entre los cinco mayores consumidores del mundo.', 'SEMARNAT, citada en la Cámara de Diputados (2025)'],
+            ['Se estima que cada persona en México bebe entre 215 y 273 litros de agua embotellada al año: una de las cifras más altas del mundo y cerca de cinco veces el promedio mundial.', 'CIDE/IBWA y ONU, citadas en prensa; Publimetro (2026)'],
+            ['En un año, 76% de los mexicanos compró agua embotellada para tomar fuera de casa, con un gasto promedio de 180 pesos.', 'Kantar México'] ] },
+        { id: 'garrafon', name: 'Garrafón de 20 litros', x: 25, y: 64, t: 5.1,
+          svg: SV('<rect x="24" y="3" width="16" height="7" rx="2" fill="#e5e7eb"/><path d="M26 10h12v5c0 4 10 6 10 16v22a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V31c0-10 10-12 10-16z" fill="rgba(96,165,250,.8)" stroke="#bfdbfe" stroke-width="2"/><path d="M48 24c6 0 6 10 0 10" fill="none" stroke="#bfdbfe" stroke-width="3"/><rect x="16" y="36" width="32" height="12" fill="#fff" opacity=".55"/>'),
+          facts: [
+            ['El garrafón (de 19 o 20 litros) concentra 98% del volumen de agua embotellada que compran los hogares mexicanos.', 'Kantar México'],
+            ['En 2017, 98% de los hogares compró agua y cada uno adquirió en promedio 1,385 litros.', 'Kantar México'],
+            ['Un estudio del BID calculó unos 6 garrafones de 20 litros al mes por hogar (unos 120 litros), a un costo aproximado de 11 dólares.', 'Banco Interamericano de Desarrollo'],
+            ['Según el INEGI, 3 de cada 4 hogares beben agua embotellada o de garrafón.', 'INEGI, Módulo de Hogares y Medio Ambiente (2017)'] ] },
+        { id: 'grifo', name: 'Agua del grifo: ¿miedo o realidad?', x: 42, y: 50, t: 4.6,
+          svg: SV('<path d="M16 12h32l-4 44H20z" fill="rgba(180,120,60,.85)" stroke="#d6b88a" stroke-width="2"/><path d="M18 22h28" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><circle cx="26" cy="40" r="2" fill="#7c4a1e"/><circle cx="36" cy="46" r="2.5" fill="#7c4a1e"/><circle cx="32" cy="32" r="1.6" fill="#7c4a1e"/>'),
+          facts: [
+            ['En un estudio del BID, 81% de los hogares dijo no beber agua del grifo, y 80% de ellos compra agua embotellada, casi siempre en garrafones de 20 litros.', 'Banco Interamericano de Desarrollo'],
+            ['En la CDMX, 62% no toma agua de la llave; en Monterrey, solo 10%. Los autores concluyen que muchas veces no es mala calidad real, sino percepción.', 'Banco Interamericano de Desarrollo'],
+            ['Aun así, la desconfianza tiene bases: se señalan fugas, tuberías viejas y el almacenamiento doméstico (tinacos y cisternas), que pueden deteriorar el agua entre la red y el vaso.', 'Publimetro (2026)'],
+            ['El agua embotellada tampoco está libre de revisión: hay estudios sobre la calidad del agua de garrafón en la zona metropolitana de la CDMX.', 'Revista Ingeniería, Investigación y Desarrollo (2022)'] ] },
+        { id: 'reu', name: 'Botella reutilizable', x: 58, y: 64, t: 4.9,
+          svg: SV('<rect x="24" y="4" width="16" height="10" rx="4" fill="#1f2937"/><rect x="20" y="14" width="24" height="46" rx="8" fill="#94a3b8"/><rect x="20" y="30" width="24" height="7" fill="#4ade80"/><rect x="24" y="18" width="3" height="36" rx="1.5" fill="#fff" opacity=".4"/>'),
+          facts: [
+            ['Académicos de la UdeG sostienen que es más barato y seguro beber agua de la llave con sistemas de purificación domésticos.', 'Universidad de Guadalajara (2017)'],
+            ['Cada vez que rellenas una botella evitas un envase de un solo uso; para eso la escuela necesita agua potable accesible: bebederos, garrafones o estaciones de llenado.', 'Idea del equipo'],
+            ['La CDMX prohíbe vender cubiertos, vasos y popotes de plástico de un solo uso desde 2021, pero las botellas de bebidas no están en esa lista.', 'Gaceta Oficial de la CDMX y Expansión'] ] },
+        { id: 'tirada', name: 'Botella abandonada', x: 75, y: 50, t: 4.0,
+          svg: SV('<g transform="rotate(70 32 32)"><rect x="26" y="2" width="12" height="7" rx="2" fill="#ef4444"/><path d="M27 9h10v7c0 5 8 8 8 16v20a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V32c0-8 8-11 8-16z" fill="rgba(147,197,253,.6)" stroke="#9ca3af" stroke-width="2"/></g>'),
+          facts: [
+            ['En el mundo se compran más de un millón de botellas de plástico para beber cada minuto.', 'ONU (PNUD y PNUMA)'],
+            ['Cada año entran unos 8 millones de toneladas de plástico al océano.', 'PNUMA'],
+            ['85% de los envases de comida y bebida de un solo uso termina en rellenos sanitarios o mal gestionado.', 'PNUMA'] ] },
+        { id: 'bolsa', name: 'Bolsas, vasos y tapas', x: 90, y: 64, t: 5.4,
+          svg: SV('<path d="M8 24h30l-3 34H11z" fill="rgba(255,255,255,.85)" stroke="#94a3b8" stroke-width="2"/><path d="M15 24c0-10 16-10 16 0" fill="none" stroke="#94a3b8" stroke-width="2"/><path d="M42 30h16l-3 26H45z" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/><rect x="40" y="26" width="20" height="5" rx="2" fill="#ef4444"/>'),
+          facts: [
+            ['Desde enero de 2020 la CDMX prohíbe las bolsas de plástico de un solo uso; desde 2021, la venta y entrega de cubiertos, platos, vasos con tapas, popotes, mezcladores y charolas de plástico (salvo los compostables).', 'Gaceta Oficial de la CDMX (2019)'],
+            ['Según cifras oficiales, cada familia en la CDMX desechaba en promedio 650 bolsas de plástico al año.', 'Telemundo / EFE'],
+            ['Las tapas de botella suelen ser de polipropileno (PP), un plástico distinto al del cuerpo de la botella.', 'PNUMA'] ] }
+      ];
+
+      // Dibujo del río
+      let art = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1b33"/><stop offset="1" stop-color="#1e4066"/></linearGradient><linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6fb8"/><stop offset="1" stop-color="#0b3f78"/></linearGradient></defs>' +
+        '<rect width="800" height="360" fill="url(#sky)"/>' +
+        '<polygon points="0,150 90,84 180,140 280,64 390,140 500,92 620,150 720,74 800,132 800,175 0,175" fill="#12304c"/>' +
+        '<rect y="150" width="800" height="26" fill="#1c4a2c"/><rect y="168" width="800" height="168" fill="url(#water)"/><rect y="334" width="800" height="26" fill="#2a3a1f"/>';
+      [200, 250, 300].forEach((y, k) => {
+        let d = 'M-100 ' + y;
+        for (let x = -100; x < 950; x += 50) d += ' q25 ' + (k % 2 ? 9 : -9) + ' 50 0';
+        art += '<g class="wave" style="animation-duration:' + (6 + k * 2) + 's"><path d="' + d + '" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2"/></g>';
+      });
+      $('river-art').innerHTML = art;
+
+      const seen = new Set(), box = $('river');
+      ITEMS.forEach(it => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'rv'; b.dataset.id = it.id;
+        b.style.cssText = 'left:' + it.x + '%;top:' + it.y + '%;--t:' + it.t + 's';
+        b.setAttribute('aria-label', it.name + ': toca para ver datos');
+        b.title = it.name;
+        b.innerHTML = it.svg;
+        b.addEventListener('click', () => {
+          seen.add(it.id);
+          box.querySelectorAll('.rv').forEach(x => { x.classList.toggle('sel', x === b); if (seen.has(x.dataset.id)) x.classList.add('seen'); });
+          $('river-info').innerHTML = '<p class="mb-3 font-bold text-sky-300">' + it.name + '</p><ul class="space-y-3">' +
+            it.facts.map(f => '<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400"></span><span>' + f[0] + ' <span class="text-xs text-gray-400">(' + f[1] + ')</span></span></li>').join('') + '</ul>';
+          annotate($('river-info'));
+          $('river-progress').textContent = seen.size === ITEMS.length ? '¡Descubriste todo el río! Ahora ya sabes de dónde sale tanto plástico y tanta agua embotellada.' : 'Descubriste ' + seen.size + ' de ' + ITEMS.length + ' objetos.';
+        });
+        box.appendChild(b);
+      });
+    })();
+
     // ===== Siglas y glosario =====
     const GLOSS = [
       ['UC', 'Universidad de la Comunicación, donde se aplicó la encuesta.'],
@@ -690,7 +771,14 @@
       ['Royal Society of Chemistry: datos del estudio británico de bolsas', 'https://edu.rsc.org/download?ac=531823'],
       ['Gaceta Oficial de la CDMX, 25 de junio de 2019', 'https://www.sedema.cdmx.gob.mx/storage/app/media/DGEIRA/GacetaDel25DeJunio2019.pdf'],
       ['Expansión: la CDMX dice adiós a los plásticos desechables', 'https://politica.expansion.mx/cdmx/2021/01/01/la-cdmx-dice-adios-a-los-plasticos-desechables'],
-      ['Telemundo / EFE: 650 bolsas por familia', 'https://www.telemundo51.com/noticias/mexico/ciudad-de-mexico-inicia-2021-con-prohibicion-de-plasticos-de-un-solo-uso/2149701/']
+      ['Telemundo / EFE: 650 bolsas por familia', 'https://www.telemundo51.com/noticias/mexico/ciudad-de-mexico-inicia-2021-con-prohibicion-de-plasticos-de-un-solo-uso/2149701/'],
+      ['Kantar: consumo de agua embotellada en México', 'https://www.kantar.com/latin-america/inspiracion/consumo-masivo/consumo-agua-embotellada'],
+      ['BID: el consumo de agua embotellada y la percepción del grifo', 'https://blogs.iadb.org/agua/es/?p=244'],
+      ['INEGI: Módulo de Hogares y Medio Ambiente 2017', 'https://www.inegi.org.mx/contenidos/saladeprensa/boletines/2018/GrfiaMdoAmte/MOHOMA2018_06.pdf'],
+      ['Publimetro: México, el país del garrafón (2026)', 'https://www.publimetro.com.mx/noticias/2026/01/07/pais-de-garrafon-mexico-lidera-consumo-de-agua-embotellada-por-desconfianza-en-la-llave/'],
+      ['Universidad de Guadalajara: Jalisco y el agua embotellada', 'https://comsoc.udg.mx/printpdf/53491'],
+      ['Revista I2+D: agua de garrafón en la zona metropolitana de la CDMX', 'https://revistas.uptc.edu.co/index.php/ingenieria_sogamoso/article/download/15021/12235/62284'],
+      ['Ecoticias: consumo de 215 a 234 litros por persona', 'https://www.ecoticias.com/eco-america/134174_por-que-consumen-los-mexicanos-agua-embotellada']
     ].forEach(([t, u]) => {
       const li = document.createElement('li'), a = document.createElement('a');
       a.href = u; a.target = '_blank'; a.rel = 'noopener';

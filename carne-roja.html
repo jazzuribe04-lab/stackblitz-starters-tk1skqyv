@@ -127,7 +127,7 @@
           <h2 class="font-display reveal mb-2 text-center text-2xl font-bold text-green-50 md:text-4xl">¿Qué carne consumes más seguido?</h2>
           <p class="reveal mb-10 text-center text-sm text-gray-400">16 respuestas entre alumnos y docentes de la UC</p>
           <div id="bars-type" class="reveal space-y-6"></div>
-          <p class="reveal mt-4 text-xs text-gray-400">Los porcentajes de esta pregunta suman 118.9% (19 menciones entre 16 personas): se podía marcar más de una opción.</p>
+          <p class="reveal mt-4 text-xs text-gray-400">Los porcentajes de esta pregunta suman 118.9% (19 menciones entre 16 personas): parece que se podía marcar más de una opción.</p>
         </div>
         <div id="stats" class="grid gap-4 sm:grid-cols-3"></div>
         <p class="reveal text-center text-xs text-gray-400">Con 16 personas, cada una pesa 6.25 puntos porcentuales. Los resultados describen a quienes respondieron, no a toda la universidad.</p>
@@ -157,8 +157,8 @@
       <div class="pointer-events-none absolute left-1/2 top-0 h-64 w-64 -translate-x-1/2 rounded-full bg-green-500/10 blur-3xl"></div>
       <div class="relative mx-auto max-w-5xl">
         <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">La hoja de tu semana</h2>
-        <p class="reveal mx-auto mb-3 max-w-xl text-center"><span class="rounded-full border border-green-400/40 bg-green-400/10 px-3 py-1 text-xs font-semibold text-green-300">Mide tu HUELLA DE CARBONO</span></p>
-        <p class="reveal mx-auto mb-10 max-w-xl text-center text-sm text-gray-400">La huella de carbono es la cantidad de gases que calientan el planeta (CO₂) que causa lo que comes. Toca los días en que comes res y mira cómo reacciona la hoja. Es una estimación.</p>
+        <p class="reveal mx-auto mb-10 max-w-xl text-center text-sm text-gray-400">Toca los días en que comes carne de res y mira cómo reacciona la hoja. Es una estimación para entender el tamaño del cambio.</p>
+        <p class="reveal mx-auto mb-10 -mt-6 max-w-xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> huella de carbono (CO₂e) de comer carne de res.</p>
 
         <div class="grid items-center gap-10 md:grid-cols-2">
           <div class="reveal relative mx-auto flex h-72 w-72 items-center justify-center">
@@ -216,259 +216,257 @@
 
     <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
 
-    <!-- ===== CONTINÚA EN LA PARTE 2 ===== -->
-        <!-- Matices -->
-        <section id="debate" class="w-full bg-neutral-950 px-6 py-20">
-          <div class="mx-auto max-w-3xl">
-            <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Matices y preguntas</h2>
-            <p class="reveal mx-auto mb-10 max-w-xl text-center text-sm text-gray-400">Ni "la carne es veneno" ni "no pasa nada". Esto es lo que dicen las fuentes.</p>
-            <div id="accordion" class="space-y-3"></div>
-          </div>
-        </section>
-    
-        <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
-    
-        <!-- Juego de la granja -->
-        <section id="granja" class="relative w-full overflow-hidden bg-black px-6 py-20">
-          <div class="relative mx-auto max-w-5xl">
-            <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">¿Cuántos animales hay detrás de tu plato?</h2>
-            <p class="reveal mx-auto mb-8 max-w-xl text-center text-sm text-gray-400">Este juego mide la huella animal (cuántos animales hay detrás de tu plato), no la de carbono. Elige con qué frecuencia comes cada tipo de carne y los animales se multiplican o se reducen. Cambia a "En la industria" para ver el espacio que suelen tener.</p>
-    
-            <div id="g-rows" class="reveal mx-auto mb-6 max-w-3xl space-y-3"></div>
-    
-            <div id="g-mode" class="reveal mb-4 flex justify-center gap-2"></div>
-    
-            <div id="farm" class="campo reveal relative mx-auto max-w-3xl overflow-hidden rounded-2xl border border-green-400/20" role="img" aria-label="Granja con animales que aumentan o disminuyen según la frecuencia elegida">
-              <div class="band" data-g="0"><span class="absolute left-2 top-1 z-10 text-[11px] font-semibold uppercase tracking-wider text-gray-300">Carne roja</span></div>
-              <div class="band" data-g="1"><span class="absolute left-2 top-1 z-10 text-[11px] font-semibold uppercase tracking-wider text-gray-300">Pollo o pavo</span></div>
-              <div class="band" data-g="2"><span class="absolute left-2 top-1 z-10 text-[11px] font-semibold uppercase tracking-wider text-gray-300">Pescado</span></div>
-              <div class="band" data-g="3"><span class="absolute left-2 top-1 z-10 text-[11px] font-semibold uppercase tracking-wider text-gray-300">Insectos comestibles</span></div>
-            </div>
-            <p id="g-count" class="reveal mt-3 text-center text-xs text-gray-400"></p>
-    
-            <div id="g-tabs" class="reveal mt-10 flex flex-wrap justify-center gap-2"></div>
-            <div id="g-info" class="reveal mx-auto mt-4 max-w-3xl rounded-2xl border border-green-400/20 bg-neutral-950 p-6 text-sm leading-relaxed text-gray-300" aria-live="polite"></div>
-            <p class="reveal mx-auto mt-4 max-w-3xl text-center text-xs text-gray-400">Los dibujos son una escala ilustrativa (4, 9 o 16 por grupo), no el número real de animales. Los datos de espacio son mínimos legales de la Unión Europea: no encontré una norma mexicana equivalente de espacio mínimo. Las condiciones varían entre países y granjas, y existen sistemas de pastoreo y de menor escala.</p>
-          </div>
-        </section>
-    
-        <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
-    
-        <!-- Carnes alternativas -->
-        <section id="futuro" class="w-full bg-neutral-950 px-6 py-20">
-          <div class="mx-auto max-w-4xl">
-            <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Carnes alternativas</h2>
-            <p class="reveal mx-auto mb-8 max-w-xl text-center text-sm text-gray-400">Aquí se compara la <strong class="text-green-300">huella animal y de carbono</strong>. Toca cada opción para verla a detalle.</p>
-            <div id="f-tabs" class="reveal mb-4 flex flex-wrap justify-center gap-2"></div>
-            <div id="f-info" class="reveal rounded-2xl border border-green-400/20 bg-black p-6 text-sm leading-relaxed text-gray-300" aria-live="polite"></div>
-            <div class="reveal mt-8 rounded-2xl border border-amber-400/30 bg-amber-950/20 p-6">
-              <p class="mb-2 font-bold text-amber-200">Ojo: no todo el consumo de carne es malo</p>
-              <p class="text-sm leading-relaxed text-gray-300">La OMS reconoce beneficios nutricionales de la carne (proteínas, hierro, zinc y vitamina B12) y las guías piden limitar y variar, no eliminar. Lo que más pesa es cuánta res y carne procesada comemos y cómo se produce: el WRI recuerda que las emisiones varían mucho entre países y sistemas de producción.</p>
-            </div>
-          </div>
-        </section>
-    
-        <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
-    
-        <!-- Glosario -->
-        <section id="glosario" class="w-full bg-neutral-950 px-6 py-16">
-          <div class="mx-auto max-w-4xl">
-            <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-3xl">Siglas y términos</h2>
-            <p class="reveal mb-8 text-center text-sm text-gray-400">Las siglas subrayadas muestran su significado al pasar el cursor.</p>
-            <div id="glossary" class="grid gap-3 sm:grid-cols-2"></div>
-          </div>
-        </section>
-    
-        <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
-    
-        <!-- Transparencia de los datos -->
-        <section id="transparencia" class="w-full bg-black px-6 py-20">
-          <div class="mx-auto max-w-3xl">
-            <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Transparencia de los datos</h2>
-            <p class="reveal mx-auto max-w-xl text-center text-sm text-gray-400">Así obtuvimos la información de esta página.</p>
-            <div id="t-body" class="reveal"></div>
-          </div>
-        </section>
-    
-        <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
-    
-        <!-- Fuentes -->
-        <section class="w-full bg-neutral-950 px-6 py-16">
-          <div class="mx-auto max-w-3xl">
-            <h2 class="font-display reveal mb-6 text-center text-xl font-bold text-green-50 md:text-2xl">Fuentes consultadas</h2>
-            <ul id="sources" class="reveal grid gap-2 text-sm sm:grid-cols-2"></ul>
-            <div class="reveal mt-12 text-center">
-              <a href="index.html#indicadores" class="inline-flex items-center gap-2 rounded-full bg-green-500 px-8 py-3 text-sm font-semibold uppercase tracking-wider text-black transition-transform hover:scale-105">
-                <i data-lucide="arrow-left" class="h-4 w-4"></i><span>Regresar a indicadores</span>
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-    
-      <footer class="w-full border-t border-white/10 bg-black px-6 py-8 text-center">
-        <p class="text-xs text-gray-400">Universidad de la Comunicación · Proyecto de sustentabilidad · Datos de 16 encuestas aplicadas en la UC</p>
-      </footer>
-    
-      <script>
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const $ = id => document.getElementById(id);
-        const icon = (n, c) => '<i data-lucide="' + n + '" class="' + (c || 'h-5 w-5') + '"></i>';
-    
-        // ===== Anillo del hero =====
-        const counter = $('counter'), ring = $('ring'), heroVal = Number(counter.dataset.target);
-        requestAnimationFrame(() => { ring.style.strokeDashoffset = 439.82 * (1 - heroVal / 100); });
-        if (!reduceMotion) {
-          const t0 = performance.now();
-          const tick = now => {
-            const p = Math.min((now - t0) / 1600, 1);
-            counter.textContent = (heroVal * (1 - Math.pow(1 - p, 3))).toFixed(1) + '%';
-            if (p < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-    
-        // ===== Encuesta =====
-        const pc = (v, n) => v + '% <span class="text-xs font-normal text-gray-400">(' + n + ' de 16)</span>';
-        function renderBars(id, data) {
-          data.forEach((d, i) => {
-            const row = document.createElement('div');
-            row.innerHTML =
-              '<div class="mb-2 flex items-baseline justify-between gap-4 text-sm"><span class="text-gray-200">' + d.label + '</span>' +
-              '<span class="font-display text-xl font-bold" style="color:' + d.color + '">' + pc(d.w, d.n) + '</span></div>' +
-              '<div class="h-3 w-full overflow-hidden rounded-full bg-white/10"><div class="h-full w-0 rounded-full transition-all duration-[1400ms] ease-out" data-w="' + d.w + '" style="background:' + d.color + ';transition-delay:' + (i * 120) + 'ms"></div></div>';
-            $(id).appendChild(row);
-          });
-        }
-        const freqData = [
-          { label: 'Todos los días', w: 12.5, n: 2, days: 7, color: '#ef4444' },
-          { label: 'Varias veces por semana', w: 43.8, n: 7, days: 3, color: '#f97316' },
-          { label: 'Una vez por semana', w: 25, n: 4, days: 1, color: '#a3e635' },
-          { label: 'Nunca', w: 18.8, n: 3, days: 0, color: '#4ade80' }
-        ];
-        renderBars('bars-freq', freqData);
-        renderBars('bars-type', [
-          { label: 'Pollo o pavo', w: 56.3, n: 9, color: '#fbbf24' },
-          { label: 'Carne roja', w: 31.3, n: 5, color: '#ef4444' },
-          { label: 'Pescado', w: 18.8, n: 3, color: '#38bdf8' },
-          { label: 'No consume carne', w: 12.5, n: 2, color: '#4ade80' }
-        ]);
-        [
-          { v: '81.3%', t: 'come carne roja al menos una vez por semana (13 de 16)', i: 'beef' },
-          { v: '56.3%', t: 'la come varias veces por semana o todos los días (9 de 16)', i: 'calendar-days' },
-          { v: '9 de 16', t: 'dicen que lo que más comen es pollo o pavo; 5 dicen carne roja', i: 'drumstick' }
-        ].forEach(s => {
-          const d = document.createElement('div');
-          d.className = 'card reveal rounded-xl bg-green-950/40 p-5 text-center';
-          d.innerHTML = '<div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-green-400/10 text-green-300">' + icon(s.i) + '</div>' +
-            '<p class="font-display text-3xl font-bold text-green-300">' + s.v + '</p><p class="mt-1 text-xs text-gray-400">' + s.t + '</p>';
-          $('stats').appendChild(d);
-        });
-    
-        // ===== Información oficial =====
-        [
-          { i: 'beef', t: 'Qué cuenta como carne roja', p: 'Para la IARC (el centro de cáncer de la OMS), carne roja es toda la carne muscular de mamíferos: res, ternera, cerdo, cordero, borrego, caballo y cabra. Carne procesada es la que se transforma con sal, curado, fermentación o ahumado, como salchichas, jamón o tocino. El pollo, el pavo y el pescado no son carne roja.' },
-          { i: 'sparkles', t: 'Qué beneficios tiene', p: 'La OMS reconoce que comer carne tiene beneficios conocidos para la salud: la carne roja aporta proteínas y minerales y vitaminas como el hierro, el zinc y la vitamina B12. Por eso las recomendaciones oficiales hablan de limitar y variar, no de eliminar a la fuerza.' },
-          { i: 'heart-pulse', t: 'Qué riesgos tiene', p: 'En 2015, la IARC clasificó la carne procesada como cancerígena para humanos (Grupo 1, causa cáncer colorrectal) y la carne roja como probablemente cancerígena (Grupo 2A, con evidencia limitada). Estar en el mismo grupo que el tabaco no significa que sean igual de peligrosas. La OMS añade que varias recomendaciones nacionales piden limitarlas por su relación con enfermedades del corazón y diabetes.' },
-          { i: 'landmark', t: 'Lo que recomienda México', p: 'Las Guías Alimentarias Saludables y Sostenibles 2023 (Secretaría de Salud, INSP y UNICEF, con asesoría de la FAO) dicen en su recomendación 5: comamos menos carne de res y carnes procesadas, y en su lugar más frijoles, lentejas, huevo, pollo o pescado, por nuestra salud y la del planeta. También piden consumir leguminosas a diario. La Secretaría de Salud dio a conocer la versión 2025-2030 en octubre de 2025.' },
-          { i: 'thermometer-sun', t: 'Efecto en el clima', p: 'Según la FAO, las cadenas de producción de ganado emiten 7.1 mil millones de toneladas de CO₂e al año, 14.5% de las emisiones humanas. La carne de res aporta 41% de esas emisiones del sector, la leche de vaca 20%, la carne de cerdo 9% y la de pollo y huevo 8%. Las dos fuentes principales son el alimento del ganado (45%) y la fermentación entérica de los rumiantes (39%).' },
-          { i: 'trees', t: 'Efecto en la tierra', p: 'La FAO calcula que los pastizales cubren unos 3,300 millones de hectáreas: una cuarta parte de la tierra del planeta y 68% de la superficie agrícola. El WRI estima que la carne de res requiere unas 20 veces más tierra y emite unas 20 veces más gases por gramo de proteína que las proteínas vegetales como los frijoles.' },
-          { i: 'drumstick', t: 'Pollo, pavo y pescado', p: 'Según la FAO, el pollo y los huevos aportan 8% de las emisiones del ganado, contra 41% de la res. La guía alimentaria mexicana los propone en lugar de la res, igual que el pescado. Más de la mitad de los animales acuáticos que comemos ya se cría en granjas (FAO, 2024). Ojo: el jamón o las salchichas, incluso de pavo, pueden ser carne procesada.' },
-          { i: 'bug', t: 'Insectos comestibles', p: 'La FAO dice que de más de un millón de especies de insectos conocidas, unas 1,900 se comen. Los grillos convierten 2 kg de alimento en 1 kg de peso; el ganado bovino necesita unos 8 kg. Emiten menos gases y amoníaco y usan menos tierra y agua que el ganado. Son ricos en proteína, grasa y minerales, aunque varía según la especie.' }
-        ].forEach((c, i) => {
-          const d = document.createElement('div');
-          d.className = 'card reveal rounded-xl bg-green-950/40 p-6';
-          d.style.transitionDelay = (i % 2) * 100 + 'ms';
-          d.innerHTML = '<div class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-green-400/10 text-green-300">' + icon(c.i) + '</div>' +
-            '<h3 class="mb-2 font-bold text-green-100">' + c.t + '</h3><p class="text-sm leading-relaxed text-gray-400">' + c.p + '</p>';
-          $('info-cards').appendChild(d);
-        });
-        [
-          { n: 14.5, s: '%', l: 'de las emisiones humanas, por el ganado', d: 1 }, { n: 41, s: '%', l: 'de esas emisiones, por la res' },
-          { n: 68, s: '%', l: 'de la tierra agrícola, pastizales' }, { n: 2, s: ' grupos', l: 'IARC: 2A roja, 1 procesada' }
-        ].forEach(m => {
-          const d = document.createElement('div');
-          d.className = 'card reveal rounded-xl bg-green-950/40 p-5 text-center';
-          d.innerHTML = '<p class="font-display text-3xl font-bold text-green-300 md:text-4xl" data-target="' + m.n + '" data-dec="' + (m.d || 0) + '" data-suffix="' + m.s + '">' + m.n + m.s + '</p><p class="mt-1 text-xs uppercase tracking-wider text-gray-400">' + m.l + '</p>';
-          $('big-stats').appendChild(d);
-        });
-        [
-          { i: 'sprout', t: 'Frijoles o lentejas cada día', p: 'La guía alimentaria de México recomienda consumir leguminosas a diario: son baratas, rinden y sustituyen bien a la carne.' },
-          { i: 'egg-fried', t: 'Cambia la res por otra proteína', p: 'La guía propone pollo, pescado, huevo, frijoles o lentejas en lugar de res. Empieza cambiando un día a la semana.' },
-          { i: 'ban', t: 'Pocas carnes procesadas', p: 'Salchicha, jamón, tocino y chorizo son carnes procesadas: la IARC las clasifica en el Grupo 1 y la guía mexicana pide evitarlas por su alto contenido de sal.' }
-        ].forEach((c, i) => {
-          const d = document.createElement('div');
-          d.className = 'card reveal rounded-xl bg-green-950/40 p-6';
-          d.style.transitionDelay = i * 100 + 'ms';
-          d.innerHTML = '<div class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-green-400/10 text-green-300">' + icon(c.i) + '</div>' +
-            '<h3 class="mb-2 font-bold text-green-100">' + c.t + '</h3><p class="text-sm text-gray-400">' + c.p + '</p>';
-          $('tips').appendChild(d);
-        });
-    
-        // ===== Hoja de la semana =====
-        const KG_PER_DAY = 52 * 0.15 * 60;         // kg de CO2e al año por 1 día/semana de res
-        const KM_PER_KG = 1 / 0.25;                // km en auto por kg de CO2
-        const SAVE_LEG = 52 * 0.15 * (60 - 0.9);   // al cambiar res por leguminosas
-        const DAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
-        const PATTERN = { 0: [], 1: [2], 2: [1, 4], 3: [0, 2, 4], 4: [0, 2, 4, 6], 5: [0, 1, 3, 4, 6], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
-        const week = new Set(PATTERN[3]);
-        const fmt = n => Math.round(n).toLocaleString('es-MX');
-    
-        DAYS.forEach((d, i) => {
-          const b = document.createElement('button');
-          b.type = 'button'; b.className = 'day'; b.textContent = d; b.dataset.i = i;
-          b.setAttribute('aria-label', d + ': comer res'); b.setAttribute('aria-pressed', 'false');
-          b.addEventListener('click', () => { week.has(i) ? week.delete(i) : week.add(i); updateLeaf(); });
-          $('week').appendChild(b);
-        });
-        [['Ningún día', 0], ['1 día', 1], ['3 días', 3], ['Todos', 7]].forEach(([l, n]) => {
-          const b = document.createElement('button');
-          b.type = 'button'; b.className = 'chip rounded-full px-4 py-2 text-xs text-gray-300'; b.textContent = l; b.dataset.n = n;
-          b.addEventListener('click', () => { week.clear(); PATTERN[n].forEach(x => week.add(x)); updateLeaf(); });
-          $('presets').appendChild(b);
-        });
-    
-        const avgDays = freqData.reduce((s, d) => s + d.w / 100 * d.days, 0);
-        $('community-avg').textContent = 'En nuestra encuesta, la comunidad come carne roja (res, cerdo o cordero) ≈ ' + avgDays.toFixed(1) + ' días por semana. Si todo fuera res, serían unos ' + fmt(avgDays * KG_PER_DAY) + ' kg de CO₂ por persona al año, algo así como ' + fmt(avgDays * KG_PER_DAY * KM_PER_KG) + ' km en auto. Es un tope: el cerdo y el cordero emiten distinto.';
-    
-        function leafColor(t) {
-          const k = Math.max(0, (t - 0.6) / 0.4);
-          const hue = t < 0.6 ? 130 - 90 * (t / 0.6) : 40 - 35 * k, sat = 65 - 20 * k, light = 48 - 18 * k;
-          return { a: 'hsl(' + hue + ' ' + sat + '% ' + (light + 12) + '%)', b: 'hsl(' + hue + ' ' + sat + '% ' + (light - 6) + '%)', text: 'hsl(' + hue + ' ' + (sat + 10) + '% ' + Math.min(light + 22, 70) + '%)' };
-        }
-        function tween(el, to) {
-          const from = el._v || 0; el._v = to; cancelAnimationFrame(el._raf);
-          if (reduceMotion) { el.textContent = fmt(to); return; }
-          const t0 = performance.now();
-          const step = now => { const p = Math.min((now - t0) / 700, 1); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) el._raf = requestAnimationFrame(step); };
-          el._raf = requestAnimationFrame(step);
-        }
-        function updateLeaf() {
-          const days = week.size, t = days / 7, c = leafColor(t);
-          $('stop-a').setAttribute('stop-color', c.a); $('stop-b').setAttribute('stop-color', c.b);
-          $('leaf-glow').style.background = c.text;
-          $('leaf-body').style.transform = 'rotate(' + (t * 16).toFixed(1) + 'deg) scaleY(' + (1 - 0.1 * t).toFixed(3) + ')';
-          $('spots').style.opacity = Math.max(0, Math.min(1, (t - 0.4) / 0.5)) * 0.85;
-          $('leaf-status').textContent = 'Tu hoja: ' + (days === 0 ? 'fresca' : days === 1 ? 'sana' : days <= 3 ? 'cansada' : days <= 5 ? 'seca' : 'marchita');
-          $('leaf-status').style.color = c.text;
-          $('leaf-days').textContent = days === 0 ? 'No comes res ningún día de la semana.' : days === 1 ? 'Comes res 1 día a la semana.' : 'Comes res ' + days + ' días a la semana.';
-          $('leaf-kg').style.color = c.text;
-          tween($('leaf-kg'), days * KG_PER_DAY);
-          $('leaf-km').textContent = days === 0 ? '≈ 0 km en auto' : 'Equivale a unos ' + fmt(days * KG_PER_DAY * KM_PER_KG) + ' km manejando.';
-    
-          const plan = $('plan');
-          const paso = (n, t, d) => '<li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-500 text-xs font-bold text-black">' + n + '</span><span><strong>' + t + '</strong><br>' + d + '</span></li>';
-          plan.innerHTML = days === 0
-            ? paso('✓', '¡Tu hoja ya está verde!', 'Sigue así y come frijoles o lentejas cada día.')
-            : paso('1', 'Quita 1 día de res', 'Ahorras ≈ ' + fmt(KG_PER_DAY) + ' kg de CO₂ al año, como ' + fmt(KG_PER_DAY * KM_PER_KG) + ' km en auto.') +
-              paso('2', 'Ese día come frijoles o lentejas', '🥩 → 🫘 Es más barato, y ahorras ≈ ' + fmt(SAVE_LEG) + ' kg al año.') +
-              paso('3', 'Repítelo', 'Cada día sin res pone tu hoja más verde.');
-          $('week').querySelectorAll('.day').forEach(b => { const on = week.has(Number(b.dataset.i)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-          $('presets').querySelectorAll('.chip').forEach(b => b.classList.toggle('active', Number(b.dataset.n) === days));
-        }
-    
-        // ===== CONTINÚA EN LA PARTE 3 (no cierres el script todavía) =====
-            // ===== Matices =====
+    <!-- Matices -->
+    <section id="debate" class="w-full bg-neutral-950 px-6 py-20">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Matices y preguntas</h2>
+        <p class="reveal mx-auto mb-10 max-w-xl text-center text-sm text-gray-400">Ni "la carne es veneno" ni "no pasa nada". Esto es lo que dicen las fuentes.</p>
+        <div id="accordion" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
+
+    <!-- Juego de la granja -->
+    <section id="granja" class="relative w-full overflow-hidden bg-black px-6 py-20">
+      <div class="relative mx-auto max-w-5xl">
+        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">¿Cuántos animales hay detrás de tu plato?</h2>
+        <p class="reveal mx-auto mb-8 max-w-xl text-center text-sm text-gray-400">Elige con qué frecuencia comes cada tipo de carne y de insectos comestibles. Los animales se multiplican o se reducen en la pantalla. Cambia a "En la industria" para ver el espacio que suelen tener.</p>
+
+        <div id="g-rows" class="reveal mx-auto mb-6 max-w-3xl space-y-3"></div>
+
+        <div id="g-mode" class="reveal mb-4 flex justify-center gap-2"></div>
+
+        <div id="farm" class="campo reveal relative mx-auto max-w-3xl overflow-hidden rounded-2xl border border-green-400/20" role="img" aria-label="Granja con animales que aumentan o disminuyen según la frecuencia elegida">
+          <div class="band" data-g="0"><span class="absolute left-2 top-1 z-10 text-[11px] font-semibold uppercase tracking-wider text-gray-300">Carne roja</span></div>
+          <div class="band" data-g="1"><span class="absolute left-2 top-1 z-10 text-[11px] font-semibold uppercase tracking-wider text-gray-300">Pollo o pavo</span></div>
+          <div class="band" data-g="2"><span class="absolute left-2 top-1 z-10 text-[11px] font-semibold uppercase tracking-wider text-gray-300">Pescado</span></div>
+          <div class="band" data-g="3"><span class="absolute left-2 top-1 z-10 text-[11px] font-semibold uppercase tracking-wider text-gray-300">Insectos comestibles</span></div>
+        </div>
+        <p id="g-count" class="reveal mt-3 text-center text-xs text-gray-400"></p>
+
+        <div id="g-tabs" class="reveal mt-10 flex flex-wrap justify-center gap-2"></div>
+        <div id="g-info" class="reveal mx-auto mt-4 max-w-3xl rounded-2xl border border-green-400/20 bg-neutral-950 p-6 text-sm leading-relaxed text-gray-300" aria-live="polite"></div>
+        <p class="reveal mx-auto mt-4 max-w-3xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> este juego muestra la huella animal (cuántos animales hay detrás de un plato y cómo viven), no mide carbono. Los insectos se comparan en huella de alimento, tierra y emisiones (FAO). Los dibujos son una escala ilustrativa (4, 9 o 16 por grupo), no el número real de animales. Los datos de espacio son mínimos legales de la Unión Europea: no encontré una norma mexicana equivalente de espacio mínimo. Las condiciones varían entre países y granjas, y existen sistemas de pastoreo y de menor escala.</p>
+      </div>
+    </section>
+
+    <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
+
+    <!-- Alternativas a la carne -->
+    <section id="alternativas" class="relative w-full overflow-hidden bg-neutral-950 px-6 py-20">
+      <div class="mx-auto max-w-5xl">
+        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Carne cultivada, vegana y Not Meat: míralas por dentro</h2>
+        <p class="reveal mx-auto mb-3 max-w-2xl text-center text-sm text-gray-400">Comparar no es condenar: no todo el consumo de carne es malo y ninguna alternativa es perfecta. Elige una opción y toca cada capa.</p>
+        <p class="reveal mx-auto mb-8 max-w-2xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> huella de carbono y de tierra. Se compara de forma cualitativa porque no encontré cifras oficiales comparables para México.</p>
+
+        <div id="alt-tabs" class="reveal mb-6 flex flex-wrap justify-center gap-2"></div>
+        <div id="alt-card" class="reveal mx-auto max-w-4xl rounded-2xl border border-green-400/20 bg-black p-6"></div>
+
+        <div class="reveal mx-auto mt-10 max-w-4xl rounded-2xl border border-amber-400/30 bg-amber-950/10 p-6">
+          <p class="mb-3 flex items-center gap-2 font-bold text-amber-200"><i data-lucide="scale" class="h-5 w-5"></i>No todo el consumo de carne es malo</p>
+          <ul class="space-y-2 text-sm leading-relaxed text-gray-300">
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300"></span><span>La OMS reconoce que comer carne tiene beneficios nutricionales conocidos; sus recomendaciones y las de muchos países hablan de <strong>limitar</strong> la carne roja y procesada, no de eliminarla.</span></li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300"></span><span>La guía alimentaria de México pide comer <strong>menos</strong> res y carnes procesadas, y propone pollo, pescado, huevo, frijoles o lentejas como alternativas: no pide dejar de comer carne.</span></li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300"></span><span>El WRI recuerda que la intensidad de emisiones de la res varía mucho entre países y sistemas de producción, y que mejorar la producción reduce su huella.</span></li>
+            <li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300"></span><span>Cambiar un día de res por leguminosas ya se nota en la hoja de arriba: no hace falta ser vegano para reducir tu huella.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
+
+    <!-- Glosario -->
+    <section id="glosario" class="w-full bg-neutral-950 px-6 py-16">
+      <div class="mx-auto max-w-4xl">
+        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-3xl">Siglas y términos</h2>
+        <p class="reveal mb-8 text-center text-sm text-gray-400">Las siglas subrayadas muestran su significado al pasar el cursor.</p>
+        <div id="glossary" class="grid gap-3 sm:grid-cols-2"></div>
+      </div>
+    </section>
+
+    <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
+
+    <!-- Fuentes -->
+    <section class="w-full bg-black px-6 py-16">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="font-display reveal mb-6 text-center text-xl font-bold text-green-50 md:text-2xl">Fuentes consultadas</h2>
+        <ul id="sources" class="reveal grid gap-2 text-sm sm:grid-cols-2"></ul>
+        <div class="reveal mt-12 text-center">
+          <a href="index.html#indicadores" class="inline-flex items-center gap-2 rounded-full bg-green-500 px-8 py-3 text-sm font-semibold uppercase tracking-wider text-black transition-transform hover:scale-105">
+            <i data-lucide="arrow-left" class="h-4 w-4"></i><span>Regresar a indicadores</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full border-t border-white/10 bg-black px-6 py-8 text-center">
+    <p class="text-xs text-gray-400">Universidad de la Comunicación · Proyecto de sustentabilidad · Datos de 16 encuestas aplicadas en la UC</p>
+  </footer>
+
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = id => document.getElementById(id);
+    const icon = (n, c) => '<i data-lucide="' + n + '" class="' + (c || 'h-5 w-5') + '"></i>';
+
+    // ===== Anillo del hero =====
+    const counter = $('counter'), ring = $('ring'), heroVal = Number(counter.dataset.target);
+    requestAnimationFrame(() => { ring.style.strokeDashoffset = 439.82 * (1 - heroVal / 100); });
+    if (!reduceMotion) {
+      const t0 = performance.now();
+      const tick = now => {
+        const p = Math.min((now - t0) / 1600, 1);
+        counter.textContent = (heroVal * (1 - Math.pow(1 - p, 3))).toFixed(1) + '%';
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    // ===== Encuesta =====
+    const pc = (v, n) => v + '% <span class="text-xs font-normal text-gray-400">(' + n + ' de 16)</span>';
+    function renderBars(id, data) {
+      data.forEach((d, i) => {
+        const row = document.createElement('div');
+        row.innerHTML =
+          '<div class="mb-2 flex items-baseline justify-between gap-4 text-sm"><span class="text-gray-200">' + d.label + '</span>' +
+          '<span class="font-display text-xl font-bold" style="color:' + d.color + '">' + pc(d.w, d.n) + '</span></div>' +
+          '<div class="h-3 w-full overflow-hidden rounded-full bg-white/10"><div class="h-full w-0 rounded-full transition-all duration-[1400ms] ease-out" data-w="' + d.w + '" style="background:' + d.color + ';transition-delay:' + (i * 120) + 'ms"></div></div>';
+        $(id).appendChild(row);
+      });
+    }
+    const freqData = [
+      { label: 'Todos los días', w: 12.5, n: 2, days: 7, color: '#ef4444' },
+      { label: 'Varias veces por semana', w: 43.8, n: 7, days: 3, color: '#f97316' },
+      { label: 'Una vez por semana', w: 25, n: 4, days: 1, color: '#a3e635' },
+      { label: 'Nunca', w: 18.8, n: 3, days: 0, color: '#4ade80' }
+    ];
+    renderBars('bars-freq', freqData);
+    renderBars('bars-type', [
+      { label: 'Pollo o pavo', w: 56.3, n: 9, color: '#fbbf24' },
+      { label: 'Carne roja', w: 31.3, n: 5, color: '#ef4444' },
+      { label: 'Pescado', w: 18.8, n: 3, color: '#38bdf8' },
+      { label: 'No consume carne', w: 12.5, n: 2, color: '#4ade80' }
+    ]);
+    [
+      { v: '81.3%', t: 'come carne roja al menos una vez por semana (13 de 16)', i: 'beef' },
+      { v: '56.3%', t: 'la come varias veces por semana o todos los días (9 de 16)', i: 'calendar-days' },
+      { v: '9 de 16', t: 'dicen que lo que más comen es pollo o pavo; 5 dicen carne roja', i: 'drumstick' }
+    ].forEach(s => {
+      const d = document.createElement('div');
+      d.className = 'card reveal rounded-xl bg-green-950/40 p-5 text-center';
+      d.innerHTML = '<div class="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-green-400/10 text-green-300">' + icon(s.i) + '</div>' +
+        '<p class="font-display text-3xl font-bold text-green-300">' + s.v + '</p><p class="mt-1 text-xs text-gray-400">' + s.t + '</p>';
+      $('stats').appendChild(d);
+    });
+
+    // ===== Información oficial =====
+    [
+      { i: 'beef', t: 'Qué cuenta como carne roja', p: 'Para la IARC (el centro de cáncer de la OMS), carne roja es toda la carne muscular de mamíferos: res, ternera, cerdo, cordero, borrego, caballo y cabra. Carne procesada es la que se transforma con sal, curado, fermentación o ahumado, como salchichas, jamón o tocino. El pollo, el pavo y el pescado no son carne roja.' },
+      { i: 'sparkles', t: 'Qué beneficios tiene', p: 'La OMS reconoce que comer carne tiene beneficios conocidos para la salud: la carne roja aporta proteínas y minerales y vitaminas como el hierro, el zinc y la vitamina B12. Por eso las recomendaciones oficiales hablan de limitar y variar, no de eliminar a la fuerza.' },
+      { i: 'heart-pulse', t: 'Qué riesgos tiene', p: 'En 2015, la IARC clasificó la carne procesada como cancerígena para humanos (Grupo 1, causa cáncer colorrectal) y la carne roja como probablemente cancerígena (Grupo 2A, con evidencia limitada). Estar en el mismo grupo que el tabaco no significa que sean igual de peligrosas. La OMS añade que varias recomendaciones nacionales piden limitarlas por su relación con enfermedades del corazón y diabetes.' },
+      { i: 'landmark', t: 'Lo que recomienda México', p: 'Las Guías Alimentarias Saludables y Sostenibles 2023 (Secretaría de Salud, INSP y UNICEF, con asesoría de la FAO) dicen en su recomendación 5: comamos menos carne de res y carnes procesadas, y en su lugar más frijoles, lentejas, huevo, pollo o pescado, por nuestra salud y la del planeta. También piden consumir leguminosas a diario. La Secretaría de Salud dio a conocer la versión 2025-2030 en octubre de 2025.' },
+      { i: 'thermometer-sun', t: 'Efecto en el clima', p: 'Según la FAO, las cadenas de producción de ganado emiten 7.1 mil millones de toneladas de CO₂e al año, 14.5% de las emisiones humanas. La carne de res aporta 41% de esas emisiones del sector, la leche de vaca 20%, la carne de cerdo 9% y la de pollo y huevo 8%. Las dos fuentes principales son el alimento del ganado (45%) y la fermentación entérica de los rumiantes (39%).' },
+      { i: 'trees', t: 'Efecto en la tierra', p: 'La FAO calcula que los pastizales cubren unos 3,300 millones de hectáreas: una cuarta parte de la tierra del planeta y 68% de la superficie agrícola. El WRI estima que la carne de res requiere unas 20 veces más tierra y emite unas 20 veces más gases por gramo de proteína que las proteínas vegetales como los frijoles.' }
+    ].forEach((c, i) => {
+      const d = document.createElement('div');
+      d.className = 'card reveal rounded-xl bg-green-950/40 p-6';
+      d.style.transitionDelay = (i % 2) * 100 + 'ms';
+      d.innerHTML = '<div class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-green-400/10 text-green-300">' + icon(c.i) + '</div>' +
+        '<h3 class="mb-2 font-bold text-green-100">' + c.t + '</h3><p class="text-sm leading-relaxed text-gray-400">' + c.p + '</p>';
+      $('info-cards').appendChild(d);
+    });
+    [
+      { n: 14.5, s: '%', l: 'de las emisiones humanas, por el ganado', d: 1 }, { n: 41, s: '%', l: 'de esas emisiones, por la res' },
+      { n: 68, s: '%', l: 'de la tierra agrícola, pastizales' }, { n: 2, s: ' grupos', l: 'IARC: 2A roja, 1 procesada' }
+    ].forEach(m => {
+      const d = document.createElement('div');
+      d.className = 'card reveal rounded-xl bg-green-950/40 p-5 text-center';
+      d.innerHTML = '<p class="font-display text-3xl font-bold text-green-300 md:text-4xl" data-target="' + m.n + '" data-dec="' + (m.d || 0) + '" data-suffix="' + m.s + '">' + m.n + m.s + '</p><p class="mt-1 text-xs uppercase tracking-wider text-gray-400">' + m.l + '</p>';
+      $('big-stats').appendChild(d);
+    });
+    [
+      { i: 'sprout', t: 'Frijoles o lentejas cada día', p: 'La guía alimentaria de México recomienda consumir leguminosas a diario: son baratas, rinden y sustituyen bien a la carne.' },
+      { i: 'egg-fried', t: 'Cambia la res por otra proteína', p: 'La guía propone pollo, pescado, huevo, frijoles o lentejas en lugar de res. Empieza cambiando un día a la semana.' },
+      { i: 'ban', t: 'Pocas carnes procesadas', p: 'Salchicha, jamón, tocino y chorizo son carnes procesadas: la IARC las clasifica en el Grupo 1 y la guía mexicana pide evitarlas por su alto contenido de sal.' }
+    ].forEach((c, i) => {
+      const d = document.createElement('div');
+      d.className = 'card reveal rounded-xl bg-green-950/40 p-6';
+      d.style.transitionDelay = i * 100 + 'ms';
+      d.innerHTML = '<div class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-green-400/10 text-green-300">' + icon(c.i) + '</div>' +
+        '<h3 class="mb-2 font-bold text-green-100">' + c.t + '</h3><p class="text-sm text-gray-400">' + c.p + '</p>';
+      $('tips').appendChild(d);
+    });
+
+    // ===== Hoja de la semana =====
+    const KG_PER_DAY = 52 * 0.15 * 60;         // kg de CO2e al año por 1 día/semana de res
+    const KM_PER_KG = 1 / 0.25;                // km en auto por kg de CO2
+    const SAVE_LEG = 52 * 0.15 * (60 - 0.9);   // al cambiar res por leguminosas
+    const DAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+    const PATTERN = { 0: [], 1: [2], 2: [1, 4], 3: [0, 2, 4], 4: [0, 2, 4, 6], 5: [0, 1, 3, 4, 6], 6: [0, 1, 2, 3, 4, 5], 7: [0, 1, 2, 3, 4, 5, 6] };
+    const week = new Set(PATTERN[3]);
+    const fmt = n => Math.round(n).toLocaleString('es-MX');
+
+    DAYS.forEach((d, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'day'; b.textContent = d; b.dataset.i = i;
+      b.setAttribute('aria-label', d + ': comer res'); b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => { week.has(i) ? week.delete(i) : week.add(i); updateLeaf(); });
+      $('week').appendChild(b);
+    });
+    [['Ningún día', 0], ['1 día', 1], ['3 días', 3], ['Todos', 7]].forEach(([l, n]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip rounded-full px-4 py-2 text-xs text-gray-300'; b.textContent = l; b.dataset.n = n;
+      b.addEventListener('click', () => { week.clear(); PATTERN[n].forEach(x => week.add(x)); updateLeaf(); });
+      $('presets').appendChild(b);
+    });
+
+    const avgDays = freqData.reduce((s, d) => s + d.w / 100 * d.days, 0);
+    $('community-avg').textContent = 'En nuestra encuesta, la comunidad come carne roja (res, cerdo o cordero) ≈ ' + avgDays.toFixed(1) + ' días por semana. Si todo fuera res, serían unos ' + fmt(avgDays * KG_PER_DAY) + ' kg de CO₂ por persona al año, algo así como ' + fmt(avgDays * KG_PER_DAY * KM_PER_KG) + ' km en auto. Es un tope: el cerdo y el cordero emiten distinto.';
+
+    function leafColor(t) {
+      const k = Math.max(0, (t - 0.6) / 0.4);
+      const hue = t < 0.6 ? 130 - 90 * (t / 0.6) : 40 - 35 * k, sat = 65 - 20 * k, light = 48 - 18 * k;
+      return { a: 'hsl(' + hue + ' ' + sat + '% ' + (light + 12) + '%)', b: 'hsl(' + hue + ' ' + sat + '% ' + (light - 6) + '%)', text: 'hsl(' + hue + ' ' + (sat + 10) + '% ' + Math.min(light + 22, 70) + '%)' };
+    }
+    function tween(el, to) {
+      const from = el._v || 0; el._v = to; cancelAnimationFrame(el._raf);
+      if (reduceMotion) { el.textContent = fmt(to); return; }
+      const t0 = performance.now();
+      const step = now => { const p = Math.min((now - t0) / 700, 1); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) el._raf = requestAnimationFrame(step); };
+      el._raf = requestAnimationFrame(step);
+    }
+    function updateLeaf() {
+      const days = week.size, t = days / 7, c = leafColor(t);
+      $('stop-a').setAttribute('stop-color', c.a); $('stop-b').setAttribute('stop-color', c.b);
+      $('leaf-glow').style.background = c.text;
+      $('leaf-body').style.transform = 'rotate(' + (t * 16).toFixed(1) + 'deg) scaleY(' + (1 - 0.1 * t).toFixed(3) + ')';
+      $('spots').style.opacity = Math.max(0, Math.min(1, (t - 0.4) / 0.5)) * 0.85;
+      $('leaf-status').textContent = 'Tu hoja: ' + (days === 0 ? 'fresca' : days === 1 ? 'sana' : days <= 3 ? 'cansada' : days <= 5 ? 'seca' : 'marchita');
+      $('leaf-status').style.color = c.text;
+      $('leaf-days').textContent = days === 0 ? 'No comes res ningún día de la semana.' : days === 1 ? 'Comes res 1 día a la semana.' : 'Comes res ' + days + ' días a la semana.';
+      $('leaf-kg').style.color = c.text;
+      tween($('leaf-kg'), days * KG_PER_DAY);
+      $('leaf-km').textContent = days === 0 ? '≈ 0 km en auto' : 'Equivale a unos ' + fmt(days * KG_PER_DAY * KM_PER_KG) + ' km manejando.';
+
+      const plan = $('plan');
+      if (days === 0) {
+        plan.innerHTML = '<li class="flex gap-3"><span class="font-bold text-green-300">✓</span><span><strong>¡Tu hoja ya está verde!</strong> Sigue así.</span></li>' +
+          '<li class="flex gap-3"><span class="font-bold text-green-300">✓</span><span>Come frijoles o lentejas cada día, como recomienda la Guía Alimentaria 2023.</span></li>' +
+          '<li class="flex gap-3"><span class="font-bold text-green-300">✓</span><span>Invita a alguien a probar un día sin res.</span></li>';
+      } else {
+        const next = days - 1;
+        plan.innerHTML =
+          '<li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-500 text-xs font-bold text-black">1</span><span><strong>Quita 1 día de res.</strong> Pasas de ' + days + ' a ' + next + ' ' + (next === 1 ? 'día' : 'días') + ' y ahorras unos ' + fmt(KG_PER_DAY) + ' kg de CO₂ al año (≈ ' + fmt(KG_PER_DAY * KM_PER_KG) + ' km en auto).</span></li>' +
+          '<li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-500 text-xs font-bold text-black">2</span><span><strong>Ese día come frijoles o lentejas.</strong> Si lo cambias por leguminosas ahorras unos ' + fmt(SAVE_LEG) + ' kg al año. También sirven huevo, pollo o pescado.</span></li>' +
+          '<li class="flex gap-3"><span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-green-500 text-xs font-bold text-black">3</span><span><strong>Repite cuando quieras.</strong> Cada día que quitas, la hoja se pone más verde.</span></li>';
+      }
+      $('week').querySelectorAll('.day').forEach(b => { const on = week.has(Number(b.dataset.i)); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      $('presets').querySelectorAll('.chip').forEach(b => b.classList.toggle('active', Number(b.dataset.n) === days));
+    }
+
+    // ===== Matices =====
     [
       { i: 'scale', t: '¿La carne es mala para la salud?', b:
         '<p>Depende de cuál y cuánta. La IARC distingue la <strong>carne procesada</strong> (Grupo 1, causa cáncer colorrectal) de la <strong>carne roja fresca</strong> (Grupo 2A, probablemente cancerígena, con evidencia limitada). La propia OMS aclara que estar en el mismo grupo que el tabaco no significa el mismo nivel de riesgo, y que la carne tiene beneficios nutricionales conocidos.</p><p class="mt-3">La IARC evalúa si algo puede causar cáncer, pero no da recomendaciones de dieta: eso lo hacen los gobiernos y la OMS. En México, la guía alimentaria pide comer menos res y carnes procesadas.</p>' },
@@ -497,8 +495,9 @@
       pig: SVG('<ellipse cx="32" cy="22" rx="20" ry="12" fill="#f9a8d4"/><circle cx="12" cy="20" r="8" fill="#f9a8d4"/><ellipse cx="6" cy="22" rx="4" ry="3.5" fill="#f472b6"/><path d="M10 13l-2-6 6 3zM16 12l2-5 3 5z" fill="#f472b6"/><circle cx="14" cy="17" r="1.3" fill="#1f2937"/><g stroke="#f472b6" stroke-width="3" stroke-linecap="round"><path d="M20 31v6M28 32v5M38 32v5M46 30v7"/></g><path d="M52 20c4-2 5 3 1 3" stroke="#f472b6" stroke-width="2" fill="none"/>'),
       sheep: SVG('<g fill="#f1f5f9"><circle cx="24" cy="18" r="8"/><circle cx="34" cy="16" r="9"/><circle cx="44" cy="19" r="8"/><circle cx="30" cy="24" r="8"/><circle cx="40" cy="25" r="7"/></g><ellipse cx="12" cy="20" rx="6" ry="7" fill="#374151"/><circle cx="10" cy="18" r="1.2" fill="#fff"/><g stroke="#374151" stroke-width="3" stroke-linecap="round"><path d="M26 31v7M34 32v6M42 31v7"/></g>'),
       chicken: SVG('<ellipse cx="30" cy="23" rx="15" ry="11" fill="#fff7ed"/><circle cx="16" cy="14" r="7" fill="#fff7ed"/><path d="M14 8l2-4 2 3 2-3 1 5z" fill="#ef4444"/><path d="M9 15l-6 2 6 2z" fill="#f59e0b"/><circle cx="15" cy="13" r="1.2" fill="#1f2937"/><path d="M12 19v4" stroke="#ef4444" stroke-width="2"/><path d="M42 18c8-6 10 2 6 8" fill="#fde68a"/><g stroke="#f59e0b" stroke-width="2" stroke-linecap="round"><path d="M26 33v5M34 33v5"/></g>'),
-      fish: SVG('<ellipse cx="28" cy="20" rx="20" ry="10" fill="#38bdf8"/><path d="M46 20l12-10v20z" fill="#0ea5e9"/><circle cx="16" cy="17" r="2" fill="#fff"/><circle cx="16" cy="17" r="1" fill="#0f172a"/><path d="M26 11c4 2 4 16 0 18" stroke="#7dd3fc" stroke-width="2" fill="none"/>'),
-      cricket: SVG('<ellipse cx="30" cy="24" rx="16" ry="7" fill="#84cc16"/><circle cx="46" cy="20" r="5" fill="#84cc16"/><path d="M48 16l8-8M46 15l4-9" stroke="#65a30d" stroke-width="1.5"/><path d="M20 26l-8 10M28 28l-4 9M36 28l4 9" stroke="#65a30d" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="48" cy="19" r="1.2" fill="#111"/>')
+      cricket: SVG('<ellipse cx="30" cy="22" rx="14" ry="6" fill="#65a30d"/><circle cx="14" cy="20" r="5" fill="#65a30d"/><path d="M12 15l-6-8M16 15l-2-9" stroke="#4d7c0f" stroke-width="1.5" fill="none"/><path d="M36 26l8 10M42 22l12 12M24 26l-6 10" stroke="#4d7c0f" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="13" cy="19" r="1.2" fill="#fff"/>'),
+      worm: SVG('<g fill="#fbbf24" stroke="#b45309" stroke-width="1"><ellipse cx="14" cy="22" rx="8" ry="6"/><ellipse cx="24" cy="21" rx="8" ry="6"/><ellipse cx="34" cy="22" rx="8" ry="6"/><ellipse cx="44" cy="23" rx="7" ry="5"/></g><circle cx="10" cy="20" r="1.2" fill="#1f2937"/>'),
+      fish: SVG('<ellipse cx="28" cy="20" rx="20" ry="10" fill="#38bdf8"/><path d="M46 20l12-10v20z" fill="#0ea5e9"/><circle cx="16" cy="17" r="2" fill="#fff"/><circle cx="16" cy="17" r="1" fill="#0f172a"/><path d="M26 11c4 2 4 16 0 18" stroke="#7dd3fc" stroke-width="2" fill="none"/>')
     };
     const GROUPS = [
       { id: 0, name: 'Carne roja', sub: 'res, cerdo o cordero', sprites: ['cow', 'pig', 'sheep'], color: '#ef4444', lvl: 2,
@@ -516,12 +515,12 @@
           'Según la FAO (2024), la acuicultura ya produce 53% de los animales acuáticos y más de 59% del alimento acuático: más de la mitad del pescado que comemos se cría en granjas de agua.',
           '89% de la producción de animales acuáticos se destina a consumo humano (FAO).',
           'La guía alimentaria mexicana incluye al pescado entre las alternativas a la res. No encontré en esta búsqueda una norma oficial de densidad para peces de cultivo; la densidad depende de la especie y del sistema.'] },
-      { id: 3, name: 'Insectos comestibles', sub: 'grillos, chapulines…', sprites: ['cricket'], color: '#a3e635', lvl: 0,
+      { id: 3, name: 'Insectos comestibles', sub: 'grillos, chapulines, gusanos', sprites: ['cricket', 'worm'], color: '#a3e635', lvl: 0,
         facts: [
-          'La FAO calcula que de más de 1 millón de especies de insectos conocidas, unas 1,900 se comen. En México es tradición comer chapulines, escamoles y gusanos de maguey.',
-          'Los grillos necesitan unos 2 kg de alimento para ganar 1 kg de peso; el ganado bovino necesita unos 8 kg (FAO). Por eso se consideran una proteína de baja huella.',
-          'Según la FAO, los cerdos emiten de 10 a 100 veces más gases de efecto invernadero por kilo que los gusanos de harina, y los insectos usan menos tierra y agua que el ganado.',
-          'Son nutritivos, pero su valor cambia según la especie. Es una industria joven: la FAO pide más investigación y reglas de inocuidad. No encontré normas de bienestar ni de espacio para insectos de cultivo.'] }
+          'Según la FAO, unos 2,000 millones de personas complementan su dieta con insectos y se conocen más de 1,900 especies comestibles, sobre todo en Asia, África y América Latina.',
+          'Los insectos necesitan mucho menos alimento: la FAO calcula unos 2 kg de alimento por 1 kg de masa de insecto, frente a unos 8 kg para el ganado bovino. También emiten menos gases de efecto invernadero y amoníaco, y usan menos tierra y agua.',
+          'Su inocuidad y su valor nutricional dependen de la especie y de con qué se alimenten; la FAO y agencias como la ANSES de Francia piden evaluar riesgos, entre ellos las alergias.',
+          'Ojo con la frase "alimento del futuro": la FAO ve potencial, pero señala que la cría a gran escala es reciente, que faltan datos de bienestar, inocuidad e impacto y que la aceptación cultural en Occidente sigue siendo una barrera.'] }
     ];
     const LV = [{ l: 'Nunca', n: 0 }, { l: '1 vez por semana', n: 4 }, { l: 'Varias veces por semana', n: 9 }, { l: 'Todos los días', n: 16 }];
     let mode = 'campo', tab = 0;
@@ -591,6 +590,75 @@
       $('g-tabs').appendChild(b);
     });
 
+    // ===== Alternativas: carne cultivada, vegana y Not Meat =====
+    const ALT = [
+      { id: 'res', name: 'Carne de res', icon: 'beef', color: '#ef4444', summary: 'El punto de comparación: músculo de bovino criado en pastoreo o en corrales.',
+        layers: [
+          ['Músculo', 'Para la IARC, "carne roja" es toda la carne muscular de mamíferos: res, cerdo, cordero y otros.'],
+          ['Nutrientes', 'Aporta proteínas, hierro, zinc y vitamina B12; la OMS reconoce sus beneficios nutricionales.'],
+          ['Salud', 'La carne procesada está en el Grupo 1 de la IARC (cancerígena) y la roja fresca en el 2A (probablemente cancerígena, evidencia limitada).'],
+          ['Huella', 'La res aporta 41% de las emisiones del sector ganadero (FAO, estimación de 2005) y requiere mucha tierra.']],
+        meters: [['Huella de carbono', 'Alta', '#ef4444'], ['Tierra', 'Alta', '#ef4444'], ['Evidencia', 'Amplia', '#4ade80']],
+        good: 'Nutrientes concentrados y tradición cultural. La ganadería en pastoreo aprovecha pastizales que no sirven para cultivos.',
+        limits: 'Mayor huella de carbono y de tierra que las demás opciones; en exceso y en procesados, riesgos para la salud.' },
+      { id: 'cult', name: 'Carne cultivada ("molecular")', icon: 'flask-conical', color: '#a78bfa', summary: 'Carne hecha con células animales cultivadas. La FAO la llama "alimento de base celular"; no hay un término único.',
+        layers: [
+          ['Células', 'Se parte de una muestra de células de un animal, sin necesidad de sacrificar uno por cada lote.'],
+          ['Nutrientes', 'Las células crecen en un medio con nutrientes y condiciones controladas. La FAO y la OMS (2023) identificaron más de 40 peligros potenciales a lo largo de 4 etapas de producción; la mayoría no son nuevos en inocuidad alimentaria.'],
+          ['Biorreactor', 'Crecen en tanques de acero inoxidable durante unas semanas, según reportes de prensa sobre las primeras empresas autorizadas.'],
+          ['Producto', 'Se moldea como nuggets, hamburguesa o filete. Singapur la aprobó primero (diciembre de 2020); en EE. UU., la FDA y el USDA autorizaron las primeras ventas en 2023 (UPSIDE Foods y GOOD Meat).'],
+          ['Huella', 'Es incierta: la FAO subraya que su sostenibilidad debe validarse a gran escala, y un estudio preliminar citado por la prensa en 2023 estimó impactos mayores que los de la res si se usan ingredientes de grado farmacéutico.']],
+        meters: [['Huella de carbono', 'Incierta', '#fbbf24'], ['Tierra', 'Se espera menor, sin datos a gran escala', '#fbbf24'], ['Evidencia', 'En desarrollo', '#f97316']],
+        good: 'No exige criar y sacrificar un animal por cada porción, y su inocuidad se evalúa antes de aprobarla.',
+        limits: 'Costos altos, poca escala, huella todavía incierta y no está aprobada en todos los países (Italia planeó prohibirla en 2023).' },
+      { id: 'veg', name: 'Carne vegana', icon: 'leaf', color: '#4ade80', summary: 'Hamburguesas, nuggets y otros productos hechos con ingredientes vegetales.',
+        layers: [
+          ['Proteína', 'Se elabora con proteína de soya, chícharo, trigo, papa, frijol mungo o arroz, según una revisión científica de 2024.'],
+          ['Textura', 'Se combinan proteínas, polisacáridos y grasas para imitar la jugosidad y la textura de la carne (misma revisión).'],
+          ['Nutrición', 'Un estudio de 2026 comparó cinco hamburguesas vegetales comerciales: entre 11.7% y 19.1% de proteína, frente a 17.4% de una hamburguesa de res.'],
+          ['Procesamiento', 'Algunas son ultraprocesadas y altas en sodio, y se discute su "halo de salud". Las revisiones recomiendan combinarlas con proteínas poco procesadas, como las leguminosas.']],
+        meters: [['Huella de carbono', 'Menor que la res, según revisiones', '#4ade80'], ['Tierra', 'Menor', '#4ade80'], ['Evidencia', 'Amplia, pero varía por producto', '#a3e635']],
+        good: 'No usa animales y suele tener menos huella que la res; ayuda a reducir sin renunciar al sabor.',
+        limits: 'Varían mucho en sal y procesamiento: conviene leer la etiqueta. Los frijoles y las lentejas siguen siendo la opción más simple y barata.' },
+      { id: 'not', name: 'Not Meat (NotCo)', icon: 'brain-circuit', color: '#38bdf8', summary: 'Productos vegetales de la empresa chilena NotCo, diseñados con inteligencia artificial.',
+        layers: [
+          ['Algoritmo', 'NotCo, fundada en Chile en 2015, usa una IA llamada Giuseppe que busca combinaciones de ingredientes vegetales (entre unos 300,000) para imitar el sabor, la textura y el aroma de productos animales (MIT Technology Review).'],
+          ['Ingredientes', 'Sus productos son de origen vegetal: NotBurger, NotChicken, NotMilk y NotMayo, entre otros.'],
+          ['Receta', 'La IA propone mezclas; luego los cocineros las prueban y ajustan. Es un método propio de la empresa.'],
+          ['Huella', 'La empresa afirma que reduce emisiones, tierra y agua frente a los productos animales, pero esas cifras son de la propia compañía, no de una verificación independiente.']],
+        meters: [['Huella de carbono', 'Menor, según la empresa', '#38bdf8'], ['Tierra', 'Menor, según la empresa', '#38bdf8'], ['Evidencia', 'Datos de la empresa', '#fbbf24']],
+        good: 'Usa IA para acercarse al sabor de lo que ya comemos, lo que facilita probar algo distinto.',
+        limits: 'Es una marca privada: no encontré una verificación independiente de su impacto, y sigue siendo un producto procesado.' }
+    ];
+    let altSel = 0, altLayer = 0;
+    function renderAlt() {
+      const a = ALT[altSel];
+      document.querySelectorAll('#alt-tabs .chip').forEach(b => { const on = Number(b.dataset.k) === altSel; b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
+      $('alt-card').innerHTML =
+        '<div class="mb-4 flex items-center gap-3"><span class="flex h-11 w-11 items-center justify-center rounded-full bg-white/5" style="color:' + a.color + '">' + icon(a.icon) + '</span><div><p class="font-bold text-green-100">' + a.name + '</p><p class="text-xs text-gray-400">' + a.summary + '</p></div></div>' +
+        '<div class="mb-4 flex flex-wrap gap-2" id="alt-layers">' + a.layers.map((l, i) => '<button type="button" data-l="' + i + '" class="chip rounded-full px-4 py-2 text-xs text-gray-300">' + (i + 1) + '. ' + l[0] + '</button>').join('') + '</div>' +
+        '<div id="alt-detail" class="mb-5 rounded-xl border border-white/10 bg-neutral-950 p-4 text-sm leading-relaxed text-gray-300" aria-live="polite"></div>' +
+        '<div class="mb-5 grid gap-3 sm:grid-cols-3">' + a.meters.map(m => '<div class="rounded-xl border border-white/10 bg-neutral-950 p-3"><p class="text-[11px] uppercase tracking-wider text-gray-400">' + m[0] + '</p><p class="mt-1 text-sm font-bold" style="color:' + m[2] + '">' + m[1] + '</p></div>').join('') + '</div>' +
+        '<div class="grid gap-3 sm:grid-cols-2"><div class="rounded-xl border border-green-400/20 bg-green-950/20 p-4"><p class="mb-1 text-xs font-bold uppercase tracking-wider text-green-300">Lo bueno</p><p class="text-sm text-gray-300">' + a.good + '</p></div>' +
+        '<div class="rounded-xl border border-red-400/20 bg-red-950/10 p-4"><p class="mb-1 text-xs font-bold uppercase tracking-wider text-red-300">Lo que falta o preocupa</p><p class="text-sm text-gray-300">' + a.limits + '</p></div></div>';
+      document.querySelectorAll('#alt-layers .chip').forEach(b => b.addEventListener('click', () => showLayer(Number(b.dataset.l))));
+      showLayer(0);
+      lucide.createIcons();
+    }
+    function showLayer(i) {
+      const a = ALT[altSel];
+      document.querySelectorAll('#alt-layers .chip').forEach(b => b.classList.toggle('active', Number(b.dataset.l) === i));
+      $('alt-detail').innerHTML = '<p class="mb-1 font-bold" style="color:' + a.color + '">' + a.layers[i][0] + '</p><p>' + a.layers[i][1] + '</p>';
+      annotate($('alt-card'));
+    }
+    ALT.forEach((a, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.k = k; b.className = 'chip flex items-center gap-2 rounded-full px-5 py-2 text-sm text-gray-300';
+      b.innerHTML = icon(a.icon, 'h-4 w-4') + '<span>' + a.name + '</span>';
+      b.addEventListener('click', () => { altSel = k; renderAlt(); });
+      $('alt-tabs').appendChild(b);
+    });
+
     // ===== Siglas y glosario =====
     const GLOSS = [
       ['UC', 'Universidad de la Comunicación, donde se aplicó la encuesta.'],
@@ -604,8 +672,6 @@
       ['NOM', 'Norma Oficial Mexicana.'],
       ['UE', 'Unión Europea.'],
       ['EPA', 'Environmental Protection Agency: Agencia de Protección Ambiental de EE. UU.'],
-      ['FDA', 'Food and Drug Administration: Administración de Alimentos y Medicamentos de EE. UU.'],
-      ['USDA', 'Departamento de Agricultura de EE. UU.'],
       ['CO₂', 'Dióxido de carbono, el principal gas de efecto invernadero.'],
       ['CO₂e', 'Dióxido de carbono equivalente: mide distintos gases de efecto invernadero con una sola unidad.']
     ];
@@ -641,59 +707,6 @@
       $('glossary').appendChild(d);
     });
 
-    // ===== Carnes alternativas =====
-    const ALT = [
-      { n: 'Carne cultivada', i: 'flask-conical', c: '#38bdf8', t: 'Es carne animal real ("molecular" o "de laboratorio"), pero crecida a partir de células.', pts: [
-        ['Cómo se hace', 'Se toman células de un animal vivo, de un huevo fecundado o de un banco celular y se cultivan en tanques de acero.'],
-        ['Dónde ya se vende', 'Singapur la permitió en 2020. En EE. UU., la FDA la dio por segura en 2022-2023 y en junio de 2023 el USDA aprobó a Upside Foods y Good Meat, primero para restaurantes selectos.'],
-        ['Pendiente', 'Sigue siendo cara y poco común. Para México no verifiqué una autorización de COFEPRIS, y no encontré cifras oficiales de su huella.']] },
-      { n: 'Carne vegetal', i: 'leaf', c: '#4ade80', t: 'Hamburguesas o "carnes" veganas hechas con proteínas de plantas, como soya o chícharo.', pts: [
-        ['Cómo se hace', 'Se mezclan proteínas vegetales, grasas y saborizantes para imitar textura y sabor. No participa ningún animal.'],
-        ['Lo bueno', 'El WRI estima que la res requiere unas 20 veces más tierra y emite unas 20 veces más gases por gramo de proteína que los frijoles.'],
-        ['Ojo con la etiqueta', 'No todas son iguales: algunas llevan mucha sal o grasa. Frijoles y lentejas siguen siendo la opción vegetal más sencilla y económica.']] },
-      { n: 'Not Meat', i: 'cpu', c: '#f97316', t: 'Marca de la empresa chilena NotCo, que usa inteligencia artificial para imitar productos animales con plantas.', pts: [
-        ['Cómo funciona', 'Según la empresa, un algoritmo prueba combinaciones de ingredientes vegetales hasta acercarse al sabor y la textura de la carne.'],
-        ['Qué es', 'Es un producto comercial: la información es de la propia empresa, no una cifra oficial de huella.'],
-        ['Qué hacer', 'Compara su etiqueta con la de la carne real y decide según sal, ingredientes y precio.']] }
-    ];
-    function showAlt(i) {
-      document.querySelectorAll('#f-tabs .chip').forEach(b => b.classList.toggle('active', Number(b.dataset.t) === i));
-      const a = ALT[i];
-      $('f-info').innerHTML = '<p class="mb-1 font-bold" style="color:' + a.c + '">' + a.n + '</p><p class="mb-4">' + a.t + '</p><ul class="space-y-3">' +
-        a.pts.map(p => '<li><strong class="text-green-100">' + p[0] + ':</strong> ' + p[1] + '</li>').join('') + '</ul>';
-      annotate($('f-info'));
-    }
-    ALT.forEach((a, i) => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.dataset.t = i; b.className = 'chip flex items-center gap-2 rounded-full px-5 py-2 text-sm text-gray-300';
-      b.innerHTML = icon(a.i, 'h-4 w-4') + '<span>' + a.n + '</span>';
-      b.addEventListener('click', () => showAlt(i));
-      $('f-tabs').appendChild(b);
-    });
-
-    // ===== Transparencia de los datos =====
-    (function () {
-      const Q = [
-        ['¿Con qué frecuencia comes carne roja (res, cerdo o cordero)?', freqData.map(d => [d.label, d.w, d.n])],
-        ['¿Qué carne consumes más seguido?', [['Carne roja', 31.3, 5], ['Pollo o pavo', 56.3, 9], ['Pescado', 18.8, 3], ['No consume carne', 12.5, 2]]]
-      ];
-      const H3 = t => '<h3 class="font-display mb-4 mt-10 text-xl font-bold text-green-100">' + t + '</h3>';
-      const LIST = a => '<ul class="space-y-2 text-sm text-gray-300">' + a.map(t => '<li class="flex gap-3"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-green-400"></span><span>' + t + '</span></li>').join('') + '</ul>';
-      $('t-body').innerHTML =
-        H3('1. Las preguntas') +
-        '<ol class="list-decimal space-y-2 pl-5 text-sm text-gray-300">' + Q.map(q => '<li>' + q[0] + ' <span class="text-gray-400">(16 respuestas entre alumnos y docentes)</span></li>').join('') + '</ol>' +
-        H3('2. Las respuestas') +
-        Q.map(q => '<div class="mb-5 rounded-xl border border-white/10 bg-neutral-950 p-4"><p class="mb-2 text-sm font-bold text-green-100">' + q[0] + '</p>' +
-          q[1].map(r => '<p class="flex justify-between border-t border-white/5 py-1.5 text-sm text-gray-300"><span>' + r[0] + '</span><span>' + r[1] + '% (' + r[2] + ' de 16)</span></p>').join('') + '</div>').join('') +
-        '<p class="text-xs text-gray-400">En la segunda pregunta los porcentajes suman más de 100% porque se podía elegir más de una opción.</p>' +
-        H3('3. Cómo se recopilaron') +
-        LIST(['Instrumento: formulario de Google Forms.', 'Duración: aproximadamente 3 o 4 semanas de aplicación.', 'Aplicación: se enviaron los links o se preguntaba en persona, y se respondía desde el celular.', 'Manejo de datos: mediante gráficas.', 'Responsables: Jazmin Amarillas y Jan Carlo Reyna, alumnos de 4° año de comunicación social.']) +
-        H3('4. Limitaciones') +
-        LIST(['Todas las preguntas son cerradas, excepto la última, que fue abierta.', 'No se puede obligar a alumnos y personal a responder: es una muestra voluntaria de 16 personas.']) +
-        H3('Reflexión') +
-        '<p class="text-sm leading-relaxed text-gray-300">Mostrar cómo conseguimos los datos también es parte de la sustentabilidad: quien lee puede revisar de dónde salen los números, qué tan sólidos son y qué no dicen. No pretendemos representar a toda la universidad; estas respuestas nos ayudaron a ver cómo comemos y a abrir la conversación. Preferimos mostrar las limitaciones antes que presentar cifras como si fueran absolutas.</p>';
-    })();
-
     // ===== Fuentes =====
     [
       ['IARC: preguntas y respuestas sobre carne roja y procesada', 'https://www.iarc.who.int/wp-content/uploads/2018/11/Monographs-QA_Vol114.pdf'],
@@ -713,9 +726,20 @@
       ['SENASICA: marco regulatorio de bienestar animal', 'https://www.woah.org/fr/animal-welfare-conf2016/PTT/WG.4.%20Delgadillo.pdf'],
       ['FAO: SOFIA 2026, pesca y acuicultura', 'https://www.fao.org/newsroom/detail/sofia-2026--global-fisheries-and-aquaculture-production-reaches-new-highs/en'],
       ['The Fish Site: datos de SOFIA 2026', 'https://thefishsite.com/articles/fao-aquatic-product-trade-reaches-record-184bn'],
-      ['FAO: insectos comestibles', 'https://www.fao.org/edible-insects/en/'],
-      ['FAO: contribución de los insectos a la seguridad alimentaria', 'https://www.fao.org/4/i3264e/i3264e00.pdf'],
-      ['Expansión: EE. UU. aprueba carne cultivada (2023)', 'https://expansion.mx/mundo/2023/06/21/eu-carne-de-pollo-creada-en-laboratorio']
+      ['FAO: insectos comestibles', 'https://www.fao.org/edible-insects'],
+      ['ONU Noticias: comer insectos y la inseguridad alimentaria', 'https://news.un.org/en/node/439432'],
+      ['FAO: Edible insects (libro, 2013)', 'https://www.fao.org/4/i3264e/i3264e00.pdf'],
+      ['FAO: historia sobre insectos y alimento del ganado', 'https://www.fao.org/fao-stories/article/en/c/1603016/'],
+      ['ANSES (Francia): riesgos sanitarios de los insectos', 'https://www.anses.fr/system/files/BIORISK2014sa0153EN.pdf'],
+      ['FAO y OMS: inocuidad de los alimentos de base celular', 'https://www.fao.org/3/cc9838en/cc9838en.pdf'],
+      ['OMS: Food safety aspects of cell-based food', 'https://www.who.int/publications/i/item/9789240070943'],
+      ['Michigan Public: la FDA y la carne cultivada (2023)', 'https://michiganpublic.org/2023-03-21/fda-gives-2nd-safety-nod-to-cultivated-meat-produced-without-slaughtering-animals'],
+      ['SBS: primeras ventas de carne cultivada en EE. UU.', 'https://www.sbs.com.au/news/article/lab-grown-meat-just-got-allowed-for-first-sales-in-the-us-heres-what-we-know/pa9n06qli'],
+      ['Revisión: carnes vegetales (2024)', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11306346/'],
+      ['Revisión: retos de las alternativas vegetales', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9861156/'],
+      ['Estudio: hamburguesas vegetales y de res (2026)', 'https://www.sciencedirect.com/science/article/pii/S2772753X26001887'],
+      ['MIT Technology Review: NotCo', 'https://www.technologyreview.com/2023/10/04/1080134/2023-climate-tech-companies-notco-plant-based-foods-vegan-burgers-mayonnaise-chicken/'],
+      ['Expansión: NotCo y su IA en recetas tradicionales', 'https://expansion.mx/empresas/2023/06/06/notco-crea-una-ia-que-replica-recetas-de-comidas-tradicionales-a-base-de-plantas']
     ].forEach(([t, u]) => {
       const li = document.createElement('li'), a = document.createElement('a');
       a.href = u; a.target = '_blank'; a.rel = 'noopener';
@@ -751,7 +775,7 @@
     updateLeaf();
     renderFarm();
     showTab(0);
-    showAlt(0);
+    renderAlt();
     annotate(document.querySelector('main'));
     annotate(document.querySelector('footer'));
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));

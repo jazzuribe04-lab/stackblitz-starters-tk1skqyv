@@ -18,14 +18,9 @@
     html { scroll-behavior: smooth; }
 
     .fade-in { animation: fadeIn 0.9s ease both; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
     .reveal.visible { opacity: 1; transform: none; }
-
     .info-card { border: 1px solid rgba(74, 222, 128, 0.12); transition: border-color 0.3s; }
     .info-card:hover { border-color: rgba(74, 222, 128, 0.4); }
 
@@ -57,40 +52,70 @@
         <div class="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-full bg-green-400/10 text-green-300"><i data-lucide="clipboard-list" class="h-7 w-7"></i></div>
         <p class="mb-4 text-xs uppercase tracking-[0.3em] text-green-300 opacity-80">Metodología y datos</p>
         <h1 class="font-display mb-4 text-4xl font-bold leading-tight text-green-50 md:text-6xl">Transparencia de la <em class="italic text-green-400">encuesta</em></h1>
-        <p class="mx-auto max-w-xl text-gray-300">Cómo se aplicó, quién respondió y qué resultados se publicaron, para que cualquiera pueda revisarlos.</p>
+        <p class="mx-auto max-w-xl text-gray-300">Cómo se aplicó, qué se preguntó, qué respondieron las 16 personas de la UC (Universidad de la Comunicación) y qué limitaciones tienen los resultados.</p>
+        <nav class="mt-8 flex flex-wrap justify-center gap-2 text-xs uppercase tracking-wider" aria-label="Contenido de la página">
+          <a href="#ficha" class="rounded-full border border-white/15 px-4 py-2 transition hover:border-green-400/50 hover:text-green-300">Ficha técnica</a>
+          <a href="#preguntas" class="rounded-full border border-white/15 px-4 py-2 transition hover:border-green-400/50 hover:text-green-300">Preguntas</a>
+          <a href="#respuestas" class="rounded-full border border-white/15 px-4 py-2 transition hover:border-green-400/50 hover:text-green-300">Respuestas</a>
+          <a href="#reflexion" class="rounded-full border border-white/15 px-4 py-2 transition hover:border-green-400/50 hover:text-green-300">Reflexión</a>
+        </nav>
       </div>
     </header>
 
     <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
 
     <!-- Ficha técnica -->
-    <section class="w-full bg-neutral-950 px-6 py-20">
+    <section id="ficha" class="w-full bg-neutral-950 px-6 py-20">
       <div class="mx-auto max-w-5xl">
         <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Ficha técnica</h2>
-        <p class="reveal mb-10 text-center text-sm text-gray-400">Los datos marcados como “Por completar” se editan en la variable <code class="text-green-300">SURVEY</code> al final de este archivo.</p>
+        <p class="reveal mb-10 text-center text-sm text-gray-400">Los datos de la aplicación, tal como los reportaron las personas responsables.</p>
         <div id="facts" class="grid gap-5 sm:grid-cols-2"></div>
       </div>
     </section>
 
     <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
 
-    <!-- Resultados publicados -->
-    <section class="w-full bg-black px-6 py-20">
+    <!-- Preguntas -->
+    <section id="preguntas" class="w-full bg-black px-6 py-20">
       <div class="mx-auto max-w-3xl">
-        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Resultados publicados</h2>
-        <p class="reveal mb-10 text-center text-sm text-gray-400">Los porcentajes corresponden únicamente a las personas que respondieron.</p>
-        <div id="results" class="reveal divide-y divide-white/10 rounded-2xl border border-white/10 bg-neutral-950"></div>
+        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Las preguntas</h2>
+        <p class="reveal mb-10 text-center text-sm text-gray-400">Estas son todas las preguntas del cuestionario, con sus opciones de respuesta, agrupadas por tema. Todas son cerradas, excepto la última.</p>
+        <ol id="questions" class="space-y-4"></ol>
       </div>
     </section>
 
     <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
 
-    <!-- Respuestas abiertas -->
-    <section class="w-full bg-neutral-950 px-6 py-20">
+    <!-- Respuestas -->
+    <section id="respuestas" class="w-full bg-neutral-950 px-6 py-20">
       <div class="mx-auto max-w-3xl">
-        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Respuestas abiertas</h2>
-        <p class="reveal mb-10 text-center text-sm text-gray-300">“Alguna medida que debería de estar dentro de nuestra comunidad”</p>
+        <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Las respuestas</h2>
+        <p class="reveal mb-10 text-center text-sm text-gray-400">Resultados de las 16 respuestas, entre alumnos y docentes de la UC. Con 16 personas, cada una pesa 6.25 puntos porcentuales.</p>
+        <div id="answers" class="space-y-6"></div>
+
+        <h3 class="font-display reveal mb-2 mt-16 text-center text-xl font-bold text-green-100 md:text-2xl">Cómo salieron los indicadores del sitio</h3>
+        <p class="reveal mb-6 text-center text-sm text-gray-400">Cada número de la página principal sale de una de las preguntas anteriores.</p>
+        <div id="indicators" class="reveal divide-y divide-white/10 rounded-2xl border border-white/10 bg-black"></div>
+
+        <h3 class="font-display reveal mb-2 mt-16 text-center text-xl font-bold text-green-100 md:text-2xl">Respuestas a la pregunta abierta</h3>
+        <p class="reveal mb-6 text-center text-sm text-gray-300">“Alguna medida que debería de estar dentro de nuestra comunidad”</p>
         <ul id="open-answers" class="reveal space-y-3"></ul>
+      </div>
+    </section>
+
+    <div class="h-px bg-gradient-to-r from-transparent via-green-400/25 to-transparent"></div>
+
+    <!-- Reflexión -->
+    <section id="reflexion" class="w-full bg-black px-6 py-20">
+      <div class="mx-auto max-w-2xl">
+        <h2 class="font-display reveal mb-8 text-center text-2xl font-bold text-green-50 md:text-4xl">Reflexión sobre la transparencia de los datos</h2>
+        <div class="reveal space-y-5 text-lg leading-relaxed text-gray-300">
+          <p>Publicar cómo conseguimos los datos importa tanto como publicar los resultados. Esta encuesta se aplicó con Google Forms durante unas tres o cuatro semanas: enviamos el enlace o preguntamos en persona, y cada quien respondió desde su celular. Participaron 16 personas, entre alumnos y docentes de la UC, y presentamos todo mediante gráficas para que cualquiera pueda revisarlo.</p>
+          <p>Somos Jazmin Amarillas y Jan Carlo Reyna, alumnos de 4.º año de Comunicación social, y se nota en la muestra: 12 de las 16 respuestas son de docentes o de estudiantes de 4.º año, y 12 de 16 son de Comunicación social. No podemos obligar a nadie a responder, así que contestaron quienes quisieron hacerlo, y es posible que estén más interesados en la sustentabilidad que el resto de la comunidad.</p>
+          <p>Todas las preguntas fueron cerradas, salvo la última, que fue abierta. Las cerradas nos permiten comparar y graficar, pero limitan lo que la gente puede decir; la abierta nos mostró ideas que no habíamos previsto, como un huerto que ofrezca comida más sana o una dinámica con botellas y tapas para que toda la comunidad participe.</p>
+          <p>Por todo esto, estos resultados no representan a toda la universidad ni sirven para decir qué grupo hace más o menos. Sirven para abrir una conversación con datos honestos. Mostramos las limitaciones en lugar de esconderlas porque creemos que un dato es más confiable cuando se sabe de dónde viene y hasta dónde llega. Si alguien quiere revisarlo, cuestionarlo o repetir la encuesta con más personas, ese es el mejor resultado posible.</p>
+        </div>
+        <p class="reveal mt-8 text-center text-sm text-green-300">Jazmin Amarillas y Jan Carlo Reyna</p>
 
         <div class="reveal mt-12 text-center">
           <a href="index.html#indicadores" class="inline-flex items-center gap-2 rounded-full bg-green-500 px-8 py-3 text-sm font-semibold uppercase tracking-wider text-black transition-transform hover:scale-105">
@@ -102,51 +127,65 @@
   </main>
 
   <footer class="w-full border-t border-white/10 bg-black px-6 py-8 text-center">
-    <p class="text-xs text-gray-400">Universidad de la Comunicación · Proyecto de sustentabilidad · Contenido de muestra</p>
+    <p class="text-xs text-gray-400">Universidad de la Comunicación · Proyecto de sustentabilidad · Datos de 16 encuestas aplicadas en la UC</p>
   </footer>
 
   <script>
-    // ============================================================
-    // EDITA AQUÍ: deja null donde aún no tengas el dato.
-    // ============================================================
-    const SURVEY = {
-      total: '16 respuestas',          // Ej. '12 personas'
-      fechas: null,         // Ej. 'Del 3 al 14 de noviembre de 2026'
-      instrumento: null,    // Ej. 'Cuestionario en línea (Google Forms)'
-      poblacion: 'Alumnos y docentes',      // Ej. 'Estudiantes, docentes y personal de la universidad'
-      muestreo: null,       // Ej. 'Voluntario, sin selección aleatoria'
-      anonimato: null,      // Ej. 'Respuestas anónimas; no se recopilaron nombres'
-      responsables: null,   // Ej. 'Equipo del proyecto de sustentabilidad'
-      limitaciones: null    // Ej. 'Los resultados no representan a toda la comunidad'
-    };
+    const $ = id => document.getElementById(id);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const facts = [
-      { key: 'total', label: 'Personas que respondieron', icon: 'users' },
-      { key: 'fechas', label: 'Fechas de aplicación', icon: 'calendar' },
-      { key: 'instrumento', label: 'Instrumento', icon: 'file-text' },
-      { key: 'poblacion', label: 'Población objetivo', icon: 'graduation-cap' },
-      { key: 'muestreo', label: 'Tipo de muestreo', icon: 'shuffle' },
-      { key: 'anonimato', label: 'Anonimato y manejo de datos', icon: 'shield-check' },
-      { key: 'responsables', label: 'Responsables', icon: 'user-check' },
-      { key: 'limitaciones', label: 'Limitaciones', icon: 'triangle-alert' }
+    // ============================================================
+    // Ficha técnica (edita aquí si cambia algún dato)
+    // ============================================================
+    const FACTS = [
+      { label: 'Personas que respondieron', icon: 'users', v: '16 respuestas, entre alumnos y docentes de la UC' },
+      { label: 'Duración de la aplicación', icon: 'calendar', v: 'Aproximadamente 3 o 4 semanas' },
+      { label: 'Instrumento', icon: 'file-text', v: 'Cuestionario de Google Forms' },
+      { label: 'Cómo se distribuyó', icon: 'send', v: 'Se enviaba el enlace o se preguntaba en persona, y cada persona respondía desde su celular' },
+      { label: 'Población', icon: 'graduation-cap', v: 'Alumnos y docentes de la UC' },
+      { label: 'Tipo de muestra', icon: 'shuffle', v: 'Voluntaria: no se puede obligar a alumnos ni a personal a responder' },
+      { label: 'Manejo de los datos', icon: 'bar-chart-3', v: 'Los datos se manejaron mediante gráficas' },
+      { label: 'Responsables', icon: 'user-check', v: 'Jazmin Amarillas y Jan Carlo Reyna, alumnos de 4.º año de Comunicación social' },
+      { label: 'Limitaciones', icon: 'triangle-alert', v: 'Todas las preguntas son cerradas, excepto la última, que es abierta; y no se puede obligar a los alumnos ni al personal en general a responder' }
     ];
 
-    const results = [
-      { label: 'Usa transporte público', value: '62.5%' },
-      { label: 'Siempre usa reutilizables', value: '37.5%' },
-      { label: 'Botellas desechables por semana (estimado para 16 personas)', value: '38' },
-      { label: 'Nunca come carne roja', value: '25%' },
-      { label: 'No habían escuchado del Climate Clock', value: '18.8%' },
-      { label: 'Frecuencia de consumo de carne roja: todos los días', value: '8.3%' },
-      { label: 'Frecuencia de consumo de carne roja: varias veces por semana', value: '41.7%' },
-      { label: 'Frecuencia de consumo de carne roja: una vez por semana', value: '25%' },
-      { label: 'Frecuencia de consumo de carne roja: nunca', value: '25%' },
-      { label: 'Carne que consumen más seguido: pollo o pavo', value: '50%' },
-      { label: 'Carne que consumen más seguido: carne roja', value: '25%' },
-      { label: 'Carne que consumen más seguido: pescado', value: '16.7%' }
+    // ============================================================
+    // Preguntas y respuestas (una sola fuente de datos)
+    // ============================================================
+    const Q = [
+      { g: 'Perfil de quienes respondieron', t: '¿Qué año cursas?', o: [['1.º', 0, 0], ['2.º', 6.3, 1], ['3.º', 12.5, 2], ['4.º', 37.5, 6], ['Posgrado', 6.3, 1], ['Docentes', 37.5, 6], ['Administrativos', 0, 0]] },
+      { g: 'Perfil de quienes respondieron', t: '¿Cuál es tu sexo?', o: [['Hombre', 56.3, 9], ['Mujer', 43.8, 7]] },
+      { g: 'Perfil de quienes respondieron', t: '¿Qué edad tienes?', o: [['Menos de 18 años', 0, 0], ['18 a 24 años', 56.3, 9], ['25 a 30 años', 12.5, 2], ['Más de 30 años', 31.3, 5]] },
+      { g: 'Perfil de quienes respondieron', t: '¿En qué carrera estás?', note: 'Los porcentajes suman 112.7% (18 menciones entre 16 personas): parece que se podía marcar más de una opción.',
+        o: [['Comunicación e inteligencia artificial', 0, 0], ['Publicidad', 0, 0], ['Cine', 0, 0], ['Comunicación y gestión de la cultura y de las artes', 6.3, 1], ['Comunicación social', 75, 12], ['Periodismo', 0, 0], ['Comunicación visual', 6.3, 1], ['Animación', 0, 0], ['Mercadotecnia y análisis del consumidor', 12.5, 2], ['Comunicación organizacional', 6.3, 1], ['Posgrado', 6.3, 1]] },
+      { g: 'Movilidad', t: '¿Cómo llegas principalmente a la universidad?', note: 'Los porcentajes suman 137.6%: parece que se podía marcar más de una opción.',
+        o: [['Auto particular', 37.5, 6], ['Transporte público', 62.5, 10], ['Bicicleta', 18.8, 3], ['Caminando', 18.8, 3], ['Taxi o aplicación como Uber', 0, 0]] },
+      { g: 'Reutilizables y desechables', t: '¿Con qué frecuencia usas botella o bolsa reutilizable?', note: 'La suma es 100.1% por redondeo.',
+        o: [['Siempre', 37.5, 6], ['Casi siempre', 43.8, 7], ['A veces', 18.8, 3], ['Nunca', 0, 0]] },
+      { g: 'Reutilizables y desechables', t: '¿Cuántas botellas o bolsas de plástico desechables usas por semana?', note: 'La encuesta pregunta por rangos. Con el punto medio de cada rango (2 y 5.5), el total estimado es 38 por semana.',
+        o: [['Ninguna', 25, 4], ['De 1 a 3', 50, 8], ['De 4 a 7', 25, 4], ['Más de 7', 0, 0]] },
+      { g: 'Alimentación', t: '¿Con qué frecuencia comes carne roja (res, cerdo o cordero)?', note: 'La suma es 100.1% por redondeo.',
+        o: [['Todos los días', 12.5, 2], ['Varias veces por semana', 43.8, 7], ['Una vez por semana', 25, 4], ['Nunca', 18.8, 3]] },
+      { g: 'Alimentación', t: '¿Qué carne consumes más seguido?', note: 'Los porcentajes suman 118.9% (19 menciones entre 16 personas): parece que se podía marcar más de una opción.',
+        o: [['Carne roja', 31.3, 5], ['Pollo o pavo', 56.3, 9], ['Pescado', 18.8, 3], ['No consume carne', 12.5, 2]] },
+      { g: 'Cambio climático', t: '¿Has escuchado del Climate Clock o Reloj Climático?', note: 'La suma es 100.1% por redondeo.',
+        o: [['Sí y sé qué es', 56.3, 9], ['Sí, pero no sé qué es', 25, 4], ['No lo había escuchado', 18.8, 3]] },
+      { g: 'Cambio climático', t: '¿Qué tan preocupado(a) estás por el cambio climático?', note: 'La suma es 100.1% por redondeo.',
+        o: [['Muy preocupado(a)', 18.8, 3], ['Preocupado(a)', 56.3, 9], ['Poco preocupado(a)', 25, 4], ['Nada preocupado(a)', 0, 0]] },
+      { g: 'Pregunta abierta', t: 'Alguna medida que debería de estar dentro de nuestra comunidad', open: true }
     ];
 
-    const openAnswers = [
+    const COLORS = ['#4ade80', '#38bdf8', '#fbbf24', '#f472b6', '#a78bfa', '#fb923c', '#2dd4bf', '#a3e635', '#f87171', '#60a5fa', '#facc15'];
+
+    const INDICATORS = [
+      ['Usa transporte público', '62.5%', '10 de 16 · pregunta: ¿Cómo llegas principalmente a la universidad?'],
+      ['Siempre usa reutilizables', '37.5%', '6 de 16 · pregunta: ¿Con qué frecuencia usas botella o bolsa reutilizable?'],
+      ['Botellas desechables por semana', '38', 'Estimado para las 16 personas: 8 personas × 2 + 4 personas × 5.5 (punto medio de cada rango); unas 2.4 por persona'],
+      ['Nunca come carne roja', '18.8%', '3 de 16 · pregunta: ¿Con qué frecuencia comes carne roja?'],
+      ['No habían escuchado del Climate Clock', '18.8%', '3 de 16 · pregunta: ¿Has escuchado del Climate Clock o Reloj Climático?']
+    ];
+
+    const OPEN = [
       'Fomentar traer tu tupper para que no te den platos desechables con un descuento.',
       'El huerto que ofrezca comida más sana.',
       'Retomar la iniciativa (y hacerla permanente) de llevar tu termo con un descuento. Apagar las luces y aparatos al salir de cada espacio. Incentivar el auto compartido por zonas. Hacer distintas campañas para reciclar diversos materiales.',
@@ -157,65 +196,108 @@
       'Contenedores de reciclado de petróleo o vasos de cartón.'
     ];
 
-    // Ficha técnica
-    const factsEl = document.getElementById('facts');
-    facts.forEach((f, i) => {
-      const value = SURVEY[f.key];
+    // ---- Ficha técnica
+    FACTS.forEach((f, i) => {
       const card = document.createElement('div');
-      card.className = 'info-card reveal rounded-xl bg-green-950/40 p-6';
+      card.className = 'info-card reveal rounded-xl bg-green-950/40 p-6' + (i === FACTS.length - 1 && FACTS.length % 2 ? ' sm:col-span-2' : '');
       card.style.transitionDelay = (i % 2) * 100 + 'ms';
-
-      const head = document.createElement('div');
-      head.className = 'mb-3 flex items-center gap-3';
-      head.innerHTML = '<div class="flex h-10 w-10 items-center justify-center rounded-full bg-green-400/10 text-green-300"><i data-lucide="' + f.icon + '" class="h-5 w-5"></i></div>';
-      const label = document.createElement('p');
-      label.className = 'text-xs font-semibold uppercase tracking-wider text-green-300';
-      label.textContent = f.label;
-      head.appendChild(label);
-
-      const text = document.createElement('p');
-      text.className = value ? 'font-display text-xl font-bold text-green-50' : 'text-sm italic text-amber-300/80';
-      text.textContent = value || 'Por completar';
-
-      card.appendChild(head);
-      card.appendChild(text);
-      factsEl.appendChild(card);
+      card.innerHTML = '<div class="mb-3 flex items-center gap-3"><div class="flex h-10 w-10 items-center justify-center rounded-full bg-green-400/10 text-green-300"><i data-lucide="' + f.icon + '" class="h-5 w-5"></i></div><p class="text-xs font-semibold uppercase tracking-wider text-green-300"></p></div><p class="text-base leading-relaxed text-green-50"></p>';
+      card.querySelector('p').textContent = f.label;
+      card.lastElementChild.textContent = f.v;
+      $('facts').appendChild(card);
     });
 
-    // Resultados
-    const resultsEl = document.getElementById('results');
-    results.forEach(r => {
+    // ---- Preguntas (primero todas las preguntas)
+    let lastGroup = '';
+    Q.forEach((q, i) => {
+      if (q.g !== lastGroup) {
+        lastGroup = q.g;
+        const h = document.createElement('li');
+        h.className = 'reveal list-none pt-4 text-xs font-semibold uppercase tracking-[0.2em] text-green-300';
+        h.textContent = q.g;
+        $('questions').appendChild(h);
+      }
+      const li = document.createElement('li');
+      li.className = 'reveal list-none rounded-xl border border-white/10 bg-neutral-950 p-5';
+      const head = document.createElement('p');
+      head.className = 'font-bold text-green-100';
+      head.textContent = (i + 1) + '. ' + q.t;
+      li.appendChild(head);
+      if (q.open) {
+        const t = document.createElement('p');
+        t.className = 'mt-2 text-sm italic text-gray-400';
+        t.textContent = 'Pregunta abierta: cada persona escribió su respuesta con sus propias palabras.';
+        li.appendChild(t);
+      } else {
+        const wrap = document.createElement('div');
+        wrap.className = 'mt-3 flex flex-wrap gap-2';
+        q.o.forEach(o => {
+          const chip = document.createElement('span');
+          chip.className = 'rounded-full border border-white/15 px-3 py-1 text-xs text-gray-300';
+          chip.textContent = o[0];
+          wrap.appendChild(chip);
+        });
+        li.appendChild(wrap);
+      }
+      $('questions').appendChild(li);
+    });
+
+    // ---- Respuestas (después todas las respuestas)
+    Q.filter(q => !q.open).forEach(q => {
+      const n = Q.indexOf(q) + 1;
+      const card = document.createElement('div');
+      card.className = 'reveal rounded-2xl border border-white/10 bg-black p-6';
+      const title = document.createElement('p');
+      title.className = 'mb-1 font-bold text-green-100';
+      title.textContent = n + '. ' + q.t;
+      card.appendChild(title);
+      const sub = document.createElement('p');
+      sub.className = 'mb-5 text-xs text-gray-400';
+      sub.textContent = '16 respuestas' + (q.note ? ' · ' + q.note : '');
+      card.appendChild(sub);
+      q.o.forEach((o, k) => {
+        const row = document.createElement('div');
+        row.className = 'mb-4 last:mb-0';
+        const color = o[1] === 0 ? '#6b7280' : COLORS[k % COLORS.length];
+        row.innerHTML = '<div class="mb-1.5 flex items-baseline justify-between gap-4 text-sm"><span class="text-gray-200"></span><span class="shrink-0 font-display text-lg font-bold"></span></div>' +
+          '<div class="h-2.5 w-full overflow-hidden rounded-full bg-white/10"><div class="h-full w-0 rounded-full transition-all duration-[1200ms] ease-out" data-w="' + o[1] + '" style="background:' + color + '"></div></div>';
+        row.querySelector('span').textContent = o[0];
+        const val = row.querySelectorAll('span')[1];
+        val.style.color = color;
+        val.innerHTML = o[1] + '% <span class="text-xs font-normal text-gray-400">(' + o[2] + ' de 16)</span>';
+        card.appendChild(row);
+      });
+      $('answers').appendChild(card);
+    });
+
+    // ---- Indicadores del sitio
+    INDICATORS.forEach(r => {
       const row = document.createElement('div');
-      row.className = 'flex items-center justify-between gap-4 px-5 py-4';
-      const l = document.createElement('span');
-      l.className = 'text-sm text-gray-200';
-      l.textContent = r.label;
-      const v = document.createElement('span');
-      v.className = 'font-display text-xl font-bold text-green-300';
-      v.textContent = r.value;
-      row.appendChild(l);
-      row.appendChild(v);
-      resultsEl.appendChild(row);
+      row.className = 'flex items-start justify-between gap-4 px-5 py-4';
+      row.innerHTML = '<div><p class="text-sm font-semibold text-gray-100"></p><p class="mt-1 text-xs text-gray-400"></p></div><span class="shrink-0 font-display text-2xl font-bold text-green-300"></span>';
+      row.querySelectorAll('p')[0].textContent = r[0];
+      row.querySelectorAll('p')[1].textContent = r[2];
+      row.lastElementChild.textContent = r[1];
+      $('indicators').appendChild(row);
     });
 
-    // Respuestas abiertas
-    const openEl = document.getElementById('open-answers');
-    openAnswers.forEach(t => {
+    // ---- Respuestas abiertas
+    OPEN.forEach(t => {
       const li = document.createElement('li');
       li.className = 'rounded-lg border border-white/10 bg-black p-4 text-sm leading-relaxed text-gray-300';
       li.textContent = t;
-      openEl.appendChild(li);
+      $('open-answers').appendChild(li);
     });
 
-    // Aparición al hacer scroll
+    // ---- Aparición al hacer scroll
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
         entry.target.classList.add('visible');
+        entry.target.querySelectorAll('[data-w]').forEach(b => { b.style.width = b.dataset.w + '%'; });
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.15 });
-
+    }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
     lucide.createIcons();
