@@ -127,7 +127,7 @@
           <h2 class="font-display reveal mb-2 text-center text-2xl font-bold text-green-50 md:text-4xl">¿Qué carne consumes más seguido?</h2>
           <p class="reveal mb-10 text-center text-sm text-gray-400">16 respuestas entre alumnos y docentes de la UC</p>
           <div id="bars-type" class="reveal space-y-6"></div>
-          <p class="reveal mt-4 text-xs text-gray-400">Los porcentajes de esta pregunta suman 118.9% (19 menciones entre 16 personas): parece que se podía marcar más de una opción.</p>
+          <p class="reveal mt-4 text-xs text-gray-400">Los porcentajes de esta pregunta suman 118.9% (19 menciones entre 16 personas) porque algunas personas marcaron más de una opción.</p>
         </div>
         <div id="stats" class="grid gap-4 sm:grid-cols-3"></div>
         <p class="reveal text-center text-xs text-gray-400">Con 16 personas, cada una pesa 6.25 puntos porcentuales. Los resultados describen a quienes respondieron, no a toda la universidad.</p>
@@ -231,7 +231,7 @@
     <section id="granja" class="relative w-full overflow-hidden bg-black px-6 py-20">
       <div class="relative mx-auto max-w-5xl">
         <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">¿Cuántos animales hay detrás de tu plato?</h2>
-        <p class="reveal mx-auto mb-8 max-w-xl text-center text-sm text-gray-400">Elige con qué frecuencia comes cada tipo de carne y de insectos comestibles. Los animales se multiplican o se reducen en la pantalla. Cambia a "En la industria" para ver el espacio que suelen tener.</p>
+        <p class="reveal mx-auto mb-8 max-w-xl text-center text-sm text-gray-400">Elige con qué frecuencia comes carne roja, pollo o pavo, pescado e insectos comestibles. Los animales se multiplican o se reducen en la pantalla. Cambia a "En la industria" para ver el espacio que suelen tener.</p>
 
         <div id="g-rows" class="reveal mx-auto mb-6 max-w-3xl space-y-3"></div>
 
@@ -247,7 +247,7 @@
 
         <div id="g-tabs" class="reveal mt-10 flex flex-wrap justify-center gap-2"></div>
         <div id="g-info" class="reveal mx-auto mt-4 max-w-3xl rounded-2xl border border-green-400/20 bg-neutral-950 p-6 text-sm leading-relaxed text-gray-300" aria-live="polite"></div>
-        <p class="reveal mx-auto mt-4 max-w-3xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> este juego muestra la huella animal (cuántos animales hay detrás de un plato y cómo viven), no mide carbono. Los insectos se comparan en huella de alimento, tierra y emisiones (FAO). Los dibujos son una escala ilustrativa (4, 9 o 16 por grupo), no el número real de animales. Los datos de espacio son mínimos legales de la Unión Europea: no encontré una norma mexicana equivalente de espacio mínimo. Las condiciones varían entre países y granjas, y existen sistemas de pastoreo y de menor escala.</p>
+        <p class="reveal mx-auto mt-4 max-w-3xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> este juego muestra la huella animal (cuántos animales hay detrás de un plato y cómo viven), no mide carbono. Los insectos se comparan en huella de alimento, tierra y emisiones (FAO). Los dibujos son una escala ilustrativa (4, 9 o 16 por grupo), no el número real de animales. Los datos de espacio son mínimos legales de la Unión Europea; en México, las normas oficiales citadas aquí regulan el transporte y el sacrificio de los animales. Las condiciones varían entre países y granjas, y existen sistemas de pastoreo y de menor escala.</p>
       </div>
     </section>
 
@@ -258,7 +258,7 @@
       <div class="mx-auto max-w-5xl">
         <h2 class="font-display reveal mb-3 text-center text-2xl font-bold text-green-50 md:text-4xl">Carne cultivada, vegana y Not Meat: míralas por dentro</h2>
         <p class="reveal mx-auto mb-3 max-w-2xl text-center text-sm text-gray-400">Comparar no es condenar: no todo el consumo de carne es malo y ninguna alternativa es perfecta. Elige una opción y toca cada capa.</p>
-        <p class="reveal mx-auto mb-8 max-w-2xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> huella de carbono y de tierra. Se compara de forma cualitativa porque no encontré cifras oficiales comparables para México.</p>
+        <p class="reveal mx-auto mb-8 max-w-2xl text-center text-xs text-gray-400"><strong>Tipo de huella:</strong> huella de carbono y de tierra. Se compara de forma cualitativa porque todavía no se dispone de cifras oficiales comparables para México.</p>
 
         <div id="alt-tabs" class="reveal mb-6 flex flex-wrap justify-center gap-2"></div>
         <div id="alt-card" class="reveal mx-auto max-w-4xl rounded-2xl border border-green-400/20 bg-black p-6"></div>
@@ -507,20 +507,20 @@
           'En México, el transporte y el sacrificio de animales de abasto se rigen por las NOM-051-ZOO-1995 (trato humanitario en la movilización) y NOM-033-SAG/ZOO-2014 (métodos para dar muerte a los animales), que supervisa el SENASICA. Según un resumen de la NOM-051, el ganado bovino no debe viajar más de 18 horas sin descanso ni agua.'] },
       { id: 1, name: 'Pollo o pavo', sub: 'aves de engorda', sprites: ['chicken'], color: '#fbbf24', lvl: 2,
         facts: [
-          'Aves de engorda: la Directiva 2007/43/CE de la UE limita la densidad a 33 kg por m², hasta 39 si la granja cumple condiciones y hasta 42 en circunstancias excepcionales. Es más de 15 aves por m² con el peso de un pollo adulto.',
+          'Aves de engorda: la Directiva 2007/43/CE de la UE limita la densidad a 33 kg por m², hasta 39 si la granja cumple condiciones y hasta 42 en circunstancias excepcionales. Con aves de unos 2 kg, equivale a más de 15 aves por m².',
           'La norma europea usa como referencia un sacrificio a los 42 días de edad (6 semanas).',
-          'La carne de pollo y los huevos aportan 8% de las emisiones del sector ganadero (FAO, 2005): menos que la res por kilo. La guía alimentaria mexicana propone el pollo como alternativa a la res.'] },
+          'La carne de pollo y los huevos aportan 8% de las emisiones del sector ganadero (FAO, 2005), frente a 41% de la res. La guía alimentaria mexicana propone el pollo como alternativa a la res.'] },
       { id: 2, name: 'Pescado', sub: 'de pesca o de granja', sprites: ['fish'], color: '#38bdf8', lvl: 1,
         facts: [
           'Según la FAO (2024), la acuicultura ya produce 53% de los animales acuáticos y más de 59% del alimento acuático: más de la mitad del pescado que comemos se cría en granjas de agua.',
           '89% de la producción de animales acuáticos se destina a consumo humano (FAO).',
-          'La guía alimentaria mexicana incluye al pescado entre las alternativas a la res. No encontré en esta búsqueda una norma oficial de densidad para peces de cultivo; la densidad depende de la especie y del sistema.'] },
+          'La guía alimentaria mexicana incluye al pescado entre las alternativas a la res. La densidad de los peces de cultivo depende de la especie y del sistema de producción.'] },
       { id: 3, name: 'Insectos comestibles', sub: 'grillos, chapulines, gusanos', sprites: ['cricket', 'worm'], color: '#a3e635', lvl: 0,
         facts: [
           'Según la FAO, unos 2,000 millones de personas complementan su dieta con insectos y se conocen más de 1,900 especies comestibles, sobre todo en Asia, África y América Latina.',
           'Los insectos necesitan mucho menos alimento: la FAO calcula unos 2 kg de alimento por 1 kg de masa de insecto, frente a unos 8 kg para el ganado bovino. También emiten menos gases de efecto invernadero y amoníaco, y usan menos tierra y agua.',
           'Su inocuidad y su valor nutricional dependen de la especie y de con qué se alimenten; la FAO y agencias como la ANSES de Francia piden evaluar riesgos, entre ellos las alergias.',
-          'Ojo con la frase "alimento del futuro": la FAO ve potencial, pero señala que la cría a gran escala es reciente, que faltan datos de bienestar, inocuidad e impacto y que la aceptación cultural en Occidente sigue siendo una barrera.'] }
+          'Una precisión sobre la frase "alimento del futuro": la FAO ve potencial, pero señala que la cría a gran escala es reciente, que faltan datos de bienestar, inocuidad e impacto y que la aceptación cultural en Occidente sigue siendo una barrera.'] }
     ];
     const LV = [{ l: 'Nunca', n: 0 }, { l: '1 vez por semana', n: 4 }, { l: 'Varias veces por semana', n: 9 }, { l: 'Todos los días', n: 16 }];
     let mode = 'campo', tab = 0;
@@ -628,7 +628,7 @@
           ['Huella', 'La empresa afirma que reduce emisiones, tierra y agua frente a los productos animales, pero esas cifras son de la propia compañía, no de una verificación independiente.']],
         meters: [['Huella de carbono', 'Menor, según la empresa', '#38bdf8'], ['Tierra', 'Menor, según la empresa', '#38bdf8'], ['Evidencia', 'Datos de la empresa', '#fbbf24']],
         good: 'Usa IA para acercarse al sabor de lo que ya comemos, lo que facilita probar algo distinto.',
-        limits: 'Es una marca privada: no encontré una verificación independiente de su impacto, y sigue siendo un producto procesado.' }
+        limits: 'Es una marca privada: su impacto no cuenta con una verificación independiente y sigue siendo un producto procesado.' }
     ];
     let altSel = 0, altLayer = 0;
     function renderAlt() {

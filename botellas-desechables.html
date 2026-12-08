@@ -140,8 +140,8 @@
           <p><strong>Por puesto o año:</strong> 12 de las 16 respuestas son de docentes (6) y de estudiantes de 4.º año (6). No respondió nadie de 1.er año ni del personal administrativo, y de 2.º, 3.er año y posgrado hay 4 personas en total.</p>
           <p><strong>Por edad:</strong> 9 de 16 tienen entre 18 y 24 años, 2 entre 25 y 30 y 5 más de 30; nadie es menor de 18.</p>
           <p>Por eso el 38 describe sobre todo a docentes y estudiantes avanzados, y no sabemos cómo usan las botellas y bolsas el primer año o el personal administrativo.</p>
-          <p>No tenemos el cruce (cuántas botellas usa cada grupo), así que <strong>no se puede decir qué grupo usa más</strong>. Si lo tienes, sería el siguiente dato para agregar.</p>
-          <p>Tampoco podemos extrapolar a toda la universidad: no sabemos cuántas personas la forman ni cómo se eligió a quienes respondieron.</p>
+          <p>La encuesta no cruza los datos (cuántas botellas usa cada grupo), así que <strong>no se puede decir qué grupo usa más</strong>.</p>
+          <p>Tampoco se puede extrapolar a toda la universidad: la muestra es pequeña y voluntaria.</p>
         </div>
       </div>
     </section>
@@ -176,7 +176,7 @@
         <h3 class="font-display reveal mb-2 mt-16 text-center text-xl font-bold text-green-100 md:text-2xl">¿Cómo se compara nuestra muestra?</h3>
         <p class="reveal mb-8 text-center text-sm text-gray-400">Botellas o bolsas desechables por persona al año (aproximado)</p>
         <div id="bars-compare" class="reveal mx-auto max-w-3xl space-y-6"></div>
-        <p class="reveal mx-auto mt-6 max-w-3xl text-center text-xs text-gray-400">Ojo: son medidas distintas. Nuestra muestra suma botellas y bolsas (estimado con puntos medios); el dato de México es de botellas de PET; el mundial sale de 1 millón de botellas por minuto repartidas entre unos 8,200 millones de personas. Sirve para dimensionar, no para concluir.</p>
+        <p class="reveal mx-auto mt-6 max-w-3xl text-center text-xs text-gray-400">Nota: son medidas distintas. Nuestra muestra suma botellas y bolsas (estimado con puntos medios); el dato de México es de botellas de PET; el mundial sale de 1 millón de botellas por minuto repartidas entre unos 8,200 millones de personas. Sirve para dimensionar, no para concluir.</p>
       </div>
     </section>
 
@@ -403,7 +403,7 @@
       { i: 'recycle', t: '¿Y el reciclaje?', b:
         '<p>El PNUMA, con datos de la OCDE, indica que solo alrededor de 9% del plástico se recicla. Reciclar ayuda, pero no alcanza para absorber la cantidad de envases que se producen: por eso la ONU insiste en reducir primero lo innecesario y reutilizar.</p>' },
       { i: 'scale', t: 'Las cifras mundiales varían', b:
-        '<p>Las cifras de bolsas son estimaciones: la ONU habla de "hasta" 5 billones al año, y otras fuentes citan entre 500 mil millones y 1 billón. Una publicación del PNUMA llega a decir "500 billones", un aparente error de escritura. Para las botellas, el dato más repetido es "1 millón por minuto".</p>' },
+        '<p>Las cifras de bolsas son estimaciones: la ONU habla de "hasta" 5 billones al año, y otras fuentes citan entre 500 mil millones y 1 billón. Algunas publicaciones traen cifras muy distintas entre sí, lo que muestra la incertidumbre de estas estimaciones. Para las botellas, el dato más repetido es "1 millón por minuto".</p>' },
       { i: 'droplets', t: 'Agua segura primero', b:
         '<p>Dejar la botella desechable solo es realista si hay agua potable accesible para rellenar la reutilizable: bebederos, garrafones o estaciones de llenado. Es una pregunta para la universidad, no solo para cada persona.</p>' }
     ].forEach((a, i) => {
@@ -443,7 +443,7 @@
           tapa: ['Tapa', 'Polipropileno (PP)', 'El PNUMA incluye las tapas de botella entre los productos de polipropileno. Es un plástico distinto al del cuerpo: dos materiales en una sola pieza.'],
           cuerpo: ['Cuerpo y cuello', 'PET (tereftalato de polietileno)', 'El PNUMA cita la botella de PET como ejemplo típico de plástico de un solo uso, y el PNUD recuerda que se extraen petróleo y gas para fabricar plásticos que muchas veces se usan una sola vez.'],
           etiqueta: ['Etiqueta', 'Película plástica o papel con adhesivo (varía por marca)', 'Suma otro material y un pegamento a la botella. Cada marca la hace distinto.'] } },
-        reu: { name: 'Botella reutilizable', tag: 'Muchos usos', art: ART.bottleReu, end: 'Su ventaja solo aparece si se usa muchas veces. No encontré una cifra oficial de cuántos usos necesita una botella para compensar su fabricación.', parts: {
+        reu: { name: 'Botella reutilizable', tag: 'Muchos usos', art: ART.bottleReu, end: 'Su ventaja solo aparece si se usa muchas veces. El número de usos necesarios depende del material y de la forma de uso.', parts: {
           tapa: ['Tapa con sello', 'Plástico duro y silicón (varía)', 'Pieza más robusta, pensada para abrirse y cerrarse muchas veces.'],
           cuerpo: ['Cuerpo', 'Acero inoxidable, vidrio o plástico duro', 'El PNUMA menciona las botellas reutilizables de plástico y de acero inoxidable entre las alternativas a las desechables.'] } },
         facts: [['Material del cuerpo', 'PET', 'Acero, vidrio o plástico duro'], ['Materiales en una pieza', 'Cuerpo, tapa y etiqueta', 'Cuerpo y tapa'], ['Pensada para', '1 uso', 'Muchos usos'], ['Dato clave', '85% de estos envases acaba en relleno o mal gestionado (PNUMA)', 'La ventaja depende de reutilizarla']]
@@ -662,7 +662,7 @@
           svg: SV('<rect x="24" y="4" width="16" height="10" rx="4" fill="#1f2937"/><rect x="20" y="14" width="24" height="46" rx="8" fill="#94a3b8"/><rect x="20" y="30" width="24" height="7" fill="#4ade80"/><rect x="24" y="18" width="3" height="36" rx="1.5" fill="#fff" opacity=".4"/>'),
           facts: [
             ['Académicos de la UdeG sostienen que es más barato y seguro beber agua de la llave con sistemas de purificación domésticos.', 'Universidad de Guadalajara (2017)'],
-            ['Cada vez que rellenas una botella evitas un envase de un solo uso; para eso la escuela necesita agua potable accesible: bebederos, garrafones o estaciones de llenado.', 'Idea del equipo'],
+            ['Cada vez que rellenas una botella evitas un envase de un solo uso; para eso la escuela necesita agua potable accesible: bebederos, garrafones o estaciones de llenado.', 'Propuesta del proyecto'],
             ['La CDMX prohíbe vender cubiertos, vasos y popotes de plástico de un solo uso desde 2021, pero las botellas de bebidas no están en esa lista.', 'Gaceta Oficial de la CDMX y Expansión'] ] },
         { id: 'tirada', name: 'Botella abandonada', x: 75, y: 50, t: 4.0,
           svg: SV('<g transform="rotate(70 32 32)"><rect x="26" y="2" width="12" height="7" rx="2" fill="#ef4444"/><path d="M27 9h10v7c0 5 8 8 8 16v20a5 5 0 0 1-5 5H24a5 5 0 0 1-5-5V32c0-8 8-11 8-16z" fill="rgba(147,197,253,.6)" stroke="#9ca3af" stroke-width="2"/></g>'),

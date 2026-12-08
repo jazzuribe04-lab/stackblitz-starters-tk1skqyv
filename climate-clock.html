@@ -37,8 +37,6 @@
     .chev { transition: transform 0.3s; }
 
     /* Línea del tiempo */
-    .tl { border-left: 2px solid rgba(74, 222, 128, 0.25); }
-    .tl-dot { position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 9999px; background: #fb923c; box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.2); }
 
     /* Mapa */
     #map { height: 520px; border-radius: 1rem; background: #0a0a0a; z-index: 1; }
@@ -58,11 +56,17 @@
     #ash { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1100; }
     .doom { position: fixed; inset: 0; pointer-events: none; z-index: 1050; background: radial-gradient(ellipse at 50% 115%, rgba(127, 29, 29, 0.3), transparent 60%), radial-gradient(ellipse at 50% -10%, rgba(0, 0, 0, 0.55), transparent 55%); }
     .youtube-audio { position: absolute; left: -9999px; top: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; overflow: hidden; }
+    figure.fig { width: 100%; max-width: 340px; margin-left: auto; margin-right: auto; text-align: center; }
     figure.fig img { width: 100%; height: 100%; object-fit: cover; }
     figure.fig svg { width: 100%; height: 100%; display: block; }
     .cc-num { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-weight: 700; font-size: clamp(2rem, 8vw, 4.5rem); line-height: 1; color: #fb923c; text-shadow: 0 0 18px rgba(251, 146, 60, 0.5); font-variant-numeric: tabular-nums; }
     .cc-cap { font-size: 10px; letter-spacing: 0.2em; color: #fdba74; opacity: 0.75; }
     .cc-sep { font-family: ui-monospace, Menlo, monospace; font-size: clamp(1.5rem, 6vw, 3.5rem); color: #fb923c; opacity: 0.5; }
+
+    /* Evita que los estilos base de Tailwind deformen los mosaicos del mapa */
+    .leaflet-container img, .leaflet-container .leaflet-tile, .leaflet-container .leaflet-marker-icon { max-width: none !important; max-height: none !important; }
+    .leaflet-container svg { max-width: none !important; }
+    .leaflet-container { background: #0b1220; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; transition: none !important; }
@@ -121,7 +125,7 @@
         <p class="reveal mx-auto mb-12 max-w-2xl text-center text-sm text-gray-400">Un proyecto que mezcla arte, ciencia, tecnología y activismo para que el mundo actúe a tiempo (#ActInTime).</p>
         <div id="info-cards" class="grid gap-5 md:grid-cols-2"></div>
 
-        <div class="mt-10 grid gap-4 sm:grid-cols-3">
+        <div class="mt-10 grid justify-items-center gap-4 sm:grid-cols-3">
           <figure class="fig reveal" data-ill="clock" data-q="Climate Clock Union Square" data-cap="El Climate Clock en Union Square, Nueva York"></figure>
           <figure class="fig reveal" data-ill="doomsday" data-q="Doomsday Clock" data-cap="El Reloj del Juicio Final, que inspiró el diseño"></figure>
           <figure class="fig reveal" data-ill="metronome" data-q="Metronome Union Square" data-cap="El Metronome, la obra de 1999 que se reprogramó"></figure>
@@ -129,13 +133,13 @@
 
         <h3 class="font-display reveal mb-2 mt-16 text-center text-xl font-bold text-green-100 md:text-2xl">Qué está en juego: consecuencias del calentamiento</h3>
         <p class="reveal mb-6 text-center text-xs text-gray-400">El IPCC y el MCC advierten que cada fracción de grado adicional aumenta fenómenos extremos como estos.</p>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="grid justify-items-center gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <figure class="fig reveal" data-ill="fire" data-q="wildfire forest fire" data-cap="Incendios forestales cada vez más intensos"></figure>
           <figure class="fig reveal" data-ill="flood" data-q="flood street water" data-cap="Inundaciones por lluvias extremas"></figure>
           <figure class="fig reveal" data-ill="glacier" data-q="glacier retreat melting" data-cap="Glaciares que retroceden"></figure>
           <figure class="fig reveal" data-ill="drought" data-q="drought cracked earth" data-cap="Sequías y suelos agrietados"></figure>
         </div>
-        <p class="mt-3 text-center text-xs text-gray-400">Ilustraciones de elaboración propia. Origen de los datos: IPCC y MCC.</p>
+        <p class="mt-3 text-center text-xs text-gray-400">Ilustraciones del proyecto. Origen de los datos: IPCC y MCC.</p>
 
         <h3 class="font-display reveal mb-6 mt-16 text-center text-xl font-bold text-green-100 md:text-2xl">Los Lifelines: las soluciones que se miden</h3>
         <div id="lifelines" class="reveal flex flex-wrap justify-center gap-2"></div>
@@ -147,7 +151,7 @@
         </div>
 
         <div class="reveal mx-auto mt-6 max-w-3xl rounded-2xl border border-sky-400/30 bg-sky-950/20 p-6">
-          <div class="mb-2 flex items-center gap-2 font-bold text-sky-200"><i data-lucide="split" class="h-5 w-5"></i><span>Ojo: hay dos relojes climáticos distintos</span></div>
+          <div class="mb-2 flex items-center gap-2 font-bold text-sky-200"><i data-lucide="split" class="h-5 w-5"></i><span>Atención: hay dos relojes climáticos distintos</span></div>
           <p class="text-sm leading-relaxed text-gray-300">Existe también el reloj de <strong>climateclock.net</strong>, lanzado en 2015 por David Usher y Damon Matthews en la Universidad Concordia (Montreal), basado en otros datos y supuestos. El de Nueva York y los relojes monumentales son de <strong>climateclock.world</strong> (Gan Golan y Andrew Boyd). Por eso las fechas que muestran no coinciden.</p>
         </div>
       </div>
@@ -158,8 +162,8 @@
     <!-- Línea del tiempo -->
     <section class="w-full bg-neutral-950 px-6 py-20">
       <div class="mx-auto max-w-2xl">
-        <h2 class="font-display reveal mb-12 text-center text-2xl font-bold text-green-50 md:text-4xl">Una línea del tiempo</h2>
-        <ol id="timeline" class="tl ml-2 space-y-8 pl-8"></ol>
+        <h2 class="font-display reveal mb-10 text-center text-2xl font-bold text-green-50 md:text-4xl">Fechas clave</h2>
+        <ul id="timeline" class="list-disc space-y-3 pl-6 text-sm leading-relaxed text-gray-300 marker:text-orange-400"></ul>
       </div>
     </section>
 
@@ -205,13 +209,8 @@
         <p class="reveal mx-auto mb-8 max-w-xl text-center text-sm text-gray-400">Toca un punto para ver su historia. Las ubicaciones son aproximadas y algunos relojes fueron temporales.</p>
         <div class="reveal">
           <div id="map" role="region" aria-label="Mapa interactivo de relojes climáticos"></div>
-          <div id="map-fallback" class="hidden">
-            <p class="mb-2 text-center text-xs text-gray-400">Mapa esquemático: no se pudo cargar el mapa en línea, pero puedes tocar cada punto.</p>
-            <svg id="fb-svg" viewBox="0 0 1000 460" class="w-full rounded-2xl border border-white/10 bg-[#07101c]" role="group" aria-label="Mapa esquemático de relojes climáticos"></svg>
-            <div id="map-card" class="mx-auto mt-4 max-w-sm overflow-hidden rounded-2xl border border-green-400/35 bg-[#0b140b] text-gray-200"></div>
-          </div>
           <div id="map-list" class="mt-4 flex flex-wrap justify-center gap-2"></div>
-          <p class="mt-4 text-center text-xs text-gray-400"><span class="inline-block h-2 w-2 rounded-full bg-orange-400"></span> Relojes del proyecto &nbsp; <span class="inline-block h-2 w-2 rounded-full bg-sky-400"></span> Proyecto artístico con el mismo nombre. El proyecto reporta más de 100 relojes monumentales y portátiles en el mundo (incluidos Tokio, Londres, Pekín, África e India).</p>
+          <p class="mt-4 text-center text-xs text-gray-400"><span class="inline-block h-2 w-2 rounded-full bg-orange-400"></span> Relojes del proyecto &nbsp; <span class="inline-block h-2 w-2 rounded-full bg-sky-400"></span> Proyecto artístico con el mismo nombre. El proyecto reporta más de 100 relojes monumentales y portátiles en el mundo, entre ellos en Tokio, Londres, Pekín, África y la India.</p>
         </div>
       </div>
     </section>
@@ -239,7 +238,7 @@
           <p class="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-orange-300">Lifeline · % de la energía mundial que viene de renovables</p>
           <div id="cc-life" class="cc-num">--</div>
 
-          <p id="cc-status" class="sr-only" role="status">Conectando con climateclock.world…</p>
+          <p id="cc-status" class="sr-only" role="status">Cargando el reloj…</p>
         </div>
       </div>
     </section>
@@ -379,8 +378,8 @@
       ['Jun. 2026', 'Se inaugura en Oulu, Finlandia, una ruta de arte llamada «Climate Clock», un proyecto distinto con el mismo nombre.']
     ].forEach(([y, t]) => {
       const li = document.createElement('li');
-      li.className = 'reveal relative';
-      li.innerHTML = '<span class="tl-dot"></span><p class="text-xs font-semibold uppercase tracking-wider text-orange-300">' + y + '</p><p class="mt-1 text-sm leading-relaxed text-gray-300">' + t + '</p>';
+      li.className = 'reveal';
+      li.innerHTML = '<strong class="text-orange-300">' + y + ':</strong> ' + t;
       $('timeline').appendChild(li);
     });
 
@@ -390,7 +389,7 @@
         '<p>En 2021, un estudio de <em>The Lancet Planetary Health</em> encuestó a 10 000 personas de 16 a 25 años en diez países: <strong>59%</strong> se dijo muy o extremadamente preocupado por el cambio climático, <strong>75%</strong> opinó que «el futuro da miedo» y <strong>45%</strong> reportó que estos sentimientos afectan su vida diaria (comer, dormir, concentrarse). Más de la mitad sintió tristeza, ansiedad, enojo, impotencia o culpa.</p>' +
         '<p class="mt-3"><strong>Matices:</strong> esa encuesta no trata del Climate Clock, fue pagada por Avaaz y aplicada por Kantar, y mide percepciones, no diagnósticos. Los autores relacionan buena parte del malestar con la insatisfacción ante la respuesta de los gobiernos.</p>' },
       { i: 'timer', t: '¿Una cuenta regresiva genera más ansiedad o más acción?', b:
-        '<p><strong>Dato honesto:</strong> no encontré estudios que midan el efecto psicológico del Climate Clock en sí. Lo que hay es evidencia cercana y posturas enfrentadas.</p>' +
+        '<p><strong>Evidencia cercana:</strong> los estudios disponibles analizan mensajes parecidos al reloj, y sus conclusiones apuntan en direcciones distintas.</p>' +
         '<p class="mt-3"><strong>A favor:</strong> un estudio de 2026 (Tetik y Faro, <em>Journal of Consumer Research</em>) encontró que decir «tiempo restante» en vez de una fecha lejana hace que la amenaza se sienta más cercana y urgente, y aumenta el apoyo a la acción.</p>' +
         '<p class="mt-3"><strong>En contra:</strong> el geógrafo Mike Hulme (King\'s College London) sostiene que este «deadline-ismo» crea sensación de escasez de tiempo, miedo y pánico, instala la idea de un «punto sin retorno» y, cuando los plazos pasan, deja cinismo o apatía. Es un argumento teórico, no un resultado experimental, y menciona expresamente el reloj de Union Square.</p>' +
         '<p class="mt-3"><strong>Respuesta de los creadores:</strong> Golan dice que no es una alarma sino «un cronómetro que ya está corriendo», y el proyecto recalca que el número no es cero y que los Lifelines muestran qué hacer.</p>' },
@@ -398,7 +397,7 @@
         '<p>Depende de qué se mida. Un megaestudio con 255 especialistas, publicado en <em>Science Advances</em>, probó 11 mensajes psicológicos. El catastrofismo fue muy eficaz para que la gente <strong>compartiera información</strong> en redes, pero puede desmovilizar acciones que cuestan más esfuerzo, y varios mensajes fallaron o salieron contraproducentes.</p>' +
         '<p class="mt-3">Por eso muchos especialistas distinguen entre la ecoansiedad que <strong>moviliza</strong> («tengo miedo, pero no me rindo») y la que <strong>paraliza</strong>.</p>' },
       { i: 'siren', t: '¿Hay caos o pánico?', b:
-        '<p>No encontré reportes verificados de pánico o desórdenes provocados por el reloj. Lo documentado es <strong>confusión y debate</strong>: el Metronome llevaba más de veinte años desconcertando a los neoyorquinos antes de ser Climate Clock, y medios como Hyperallergic notaron que mucha gente seguía sin saber qué representaba. Coincide con nuestra encuesta: 1 de cada 4 lo ha escuchado pero no sabe qué es.</p>' +
+        '<p>Lo documentado es <strong>confusión y debate</strong>, no pánico: el Metronome llevaba más de veinte años desconcertando a los neoyorquinos antes de ser Climate Clock, y medios como Hyperallergic notaron que mucha gente seguía sin saber qué representaba. Coincide con nuestra encuesta: 1 de cada 4 lo ha escuchado pero no sabe qué es.</p>' +
         '<p class="mt-3">Sí existe riesgo de <strong>malinterpretación</strong>: comunicadores como Alaina Wood han recibido a diario mensajes de adolescentes preguntando si el mundo se acaba en diez años o menos, a raíz de mensajes de plazos climáticos en general. El proyecto insiste en que el mundo no se acaba cuando el contador llegue a cero.</p>' },
       { i: 'scale', t: 'Críticas a la ciencia y a la comunicación', b:
         '<ul class="list-disc space-y-2 pl-5">' +
@@ -407,9 +406,9 @@
         '<li><strong>«Tenemos hasta 2030»:</strong> climatólogos criticaron este tipo de retórica porque ningún punto de inflexión conocido condena al planeta a calentarse para siempre. Aun así, cada fracción de grado adicional aumenta fenómenos extremos.</li>' +
         '<li><strong>Un reloj no es una política:</strong> una de las personas entrevistadas por Deccan Herald dudó de que un reloj por sí solo baste y pidió acción concreta.</li>' +
         '<li><strong>Tiene postura:</strong> nace del activismo y se declara un llamado a la acción; la ciencia viene del IPCC y del MCC.</li></ul>' },
-      { i: 'scan-search', t: 'Lo que sabemos y lo que no', b:
+      { i: 'scan-search', t: 'Lo que sabemos y lo que sigue en debate', b:
         '<p><strong>Sabemos:</strong> que el presupuesto de carbono de 1.5 °C es muy reducido, que la ansiedad climática juvenil es real y extendida, y que el proyecto es un símbolo con mensajes de esperanza incluidos.</p>' +
-        '<p class="mt-3"><strong>No sabemos:</strong> si ver el reloj aumenta la ansiedad, la acción o ninguna de las dos; ni si los relojes monumentales cambian decisiones políticas. Es una buena pregunta para investigar, incluso con esta misma encuesta.</p>' }
+        '<p class="mt-3"><strong>En debate:</strong> si ver el reloj aumenta la ansiedad, la acción o ninguna de las dos, y si los relojes monumentales cambian decisiones políticas. Son preguntas abiertas para futuras investigaciones.</p>' }
     ].forEach((a, i) => {
       const d = document.createElement('details');
       d.className = 'acc reveal';
@@ -455,7 +454,7 @@
      [3, 'square', 'Union Square New York', 'Union Square: plaza muy transitada donde se ve el reloj'],
      [4, 'fire', 'wildfire forest fire', 'Cada fracción de grado adicional aumenta fenómenos extremos, como los incendios']].forEach(([k, ill, q, cap]) => {
       const body = document.querySelectorAll('#accordion details > div')[k];
-      if (body) body.insertAdjacentHTML('beforeend', '<figure class="fig reveal mt-4 max-w-sm" data-ill="' + ill + '" data-q="' + q + '" data-cap="' + cap + '"></figure>');
+      if (body) body.insertAdjacentHTML('beforeend', '<figure class="fig reveal mt-4" data-ill="' + ill + '" data-q="' + q + '" data-cap="' + cap + '"></figure>');
     });
 
     // ===== Mapa =====
@@ -475,40 +474,9 @@
       { city: 'Nueva Delhi, India', spot: 'Sede del CSIR, Rafi Marg', when: '23 de abril de 2024', ll: [28.6218, 77.2133],
         txt: 'Presentado como el reloj climático más grande de la India, en el Día de la Tierra. Lo impulsó la fundación Energy Swaraj con el profesor Chetan Solanki (IIT Bombay).' },
       { city: 'Oulu, Finlandia', spot: 'Ruta de arte «Climate Clock» (Oulu2026)', when: 'Abierta el 13 de junio de 2026', ll: [65.0121, 25.4651], alt: true,
-        txt: 'Ojo: es un proyecto distinto con el mismo nombre. Son siete obras permanentes en seis lugares de la región, creadas para la Capital Europea de la Cultura, sobre clima, tiempo y naturaleza. No es el contador de Golan y Boyd.' }
+        txt: 'Atención: es un proyecto distinto con el mismo nombre. Son siete obras permanentes en seis lugares de la región, creadas para la Capital Europea de la Cultura, sobre clima, tiempo y naturaleza. No es el contador de Golan y Boyd.' }
     ];
 
-    let map = null, useLeaflet = typeof L !== 'undefined', fallbackOn = false;
-    const TILES = [
-      ['https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }],
-      ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }]
-    ];
-    let tileIdx = 0, tileErr = 0, tileOk = 0, tileLayer = null;
-    function addTiles() {
-      tileErr = 0;
-      tileLayer = L.tileLayer(TILES[tileIdx][0], Object.assign({ maxZoom: 18, minZoom: 2 }, TILES[tileIdx][1])).addTo(map);
-      tileLayer.on('tileload', () => { tileOk++; });
-      tileLayer.on('tileerror', () => {
-        if (++tileErr >= 6 && tileOk === 0) {
-          map.removeLayer(tileLayer); tileIdx++;
-          if (tileIdx < TILES.length) addTiles(); else showFallback();
-        }
-      });
-    }
-    if (useLeaflet) {
-      try {
-        map = L.map('map', { scrollWheelZoom: false, worldCopyJump: true }).setView([30, 12], 2);
-        if (getComputedStyle(map.getPane('mapPane')).position !== 'absolute') throw new Error('sin estilos de Leaflet');
-        addTiles();
-        map.on('click', () => map.scrollWheelZoom.enable());
-        map.on('mouseout', () => map.scrollWheelZoom.disable());
-        window.addEventListener('load', () => map.invalidateSize());
-        if ('ResizeObserver' in window) new ResizeObserver(() => map.invalidateSize()).observe($('map'));
-        setTimeout(() => { if (tileOk === 0) showFallback(); }, 7000);
-      } catch (e) { useLeaflet = false; }
-    }
-
-    // Mapa esquemático de respaldo (sin conexión a mapas)
     const LAND = [
       [[-168,66],[-156,71],[-140,70],[-120,72],[-95,72],[-82,68],[-62,60],[-56,52],[-66,45],[-76,38],[-81,31],[-80,25],[-90,29],[-97,26],[-97,20],[-90,16],[-84,10],[-78,8],[-85,9],[-92,15],[-105,20],[-110,24],[-115,30],[-117,33],[-124,40],[-124,48],[-135,58],[-150,60],[-165,55]],
       [[-78,8],[-72,12],[-62,10],[-50,0],[-35,-6],[-40,-22],[-48,-27],[-58,-38],[-65,-42],[-68,-52],[-72,-50],[-74,-38],[-71,-20],[-76,-14],[-81,-5],[-80,0]],
@@ -518,30 +486,44 @@
       [[114,-22],[122,-18],[136,-12],[142,-11],[153,-25],[150,-37],[140,-38],[131,-31],[115,-34]],
       [[-55,60],[-45,60],[-20,70],[-20,82],[-60,82],[-72,76]]
     ];
-    const projX = lon => (lon + 180) / 360 * 1000, projY = lat => (84 - lat) / 144 * 460;
-    function showFallback() {
-      if (fallbackOn) return;
-      fallbackOn = true;
-      $('map').classList.add('hidden'); $('map-fallback').classList.remove('hidden');
-      let g = '';
-      for (let lon = -150; lon <= 150; lon += 30) g += '<path d="M' + projX(lon) + ' 0V460" stroke="#16324a" stroke-width="1"/>';
-      for (let lat = -60; lat <= 60; lat += 30) g += '<path d="M0 ' + projY(lat) + 'H1000" stroke="#16324a" stroke-width="1"/>';
-      LAND.forEach(poly => { g += '<polygon points="' + poly.map(c => projX(c[0]).toFixed(1) + ',' + projY(c[1]).toFixed(1)).join(' ') + '" fill="#1b3b2a" stroke="#2f6b4a" stroke-width="1.5"/>'; });
-      places.forEach((p, i) => {
-        const x = projX(p.ll[1]).toFixed(1), y = projY(p.ll[0]).toFixed(1), c = p.alt ? '#38bdf8' : '#fb923c';
-        g += '<g class="fb-pin" data-i="' + i + '" tabindex="0" role="button" aria-label="' + p.city + '" style="cursor:pointer"><circle cx="' + x + '" cy="' + y + '" r="16" fill="' + c + '" opacity=".18"/><circle cx="' + x + '" cy="' + y + '" r="7" fill="' + c + '" stroke="#fff" stroke-width="2"/><text x="' + x + '" y="' + (Number(y) - 14) + '" text-anchor="middle" font-size="14" fill="#e5e7eb" font-family="DM Sans, sans-serif">' + p.city.split(',')[0] + '</text></g>';
-      });
-      $('fb-svg').innerHTML = g;
-      $('fb-svg').querySelectorAll('.fb-pin').forEach(el => {
-        const pick = () => showCard(Number(el.dataset.i));
-        el.addEventListener('click', pick);
-        el.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
-      });
-      showCard(0);
+    const TILES = [
+      ['https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { subdomains: 'abcd', attribution: '&copy; OpenStreetMap contributors &copy; CARTO' }],
+      ['https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }]
+    ];
+    let map = null, tileIdx = 0, tileErr = 0, tileOk = 0, tileLayer = null, landDrawn = false;
+
+    function removeMapSection() {
+      const sec = $('mapa');
+      if (!sec) return;
+      const next = sec.nextElementSibling;
+      sec.remove();
+      if (next && next.classList.contains('h-px')) next.remove();
     }
-    function showCard(i) {
-      const p = places[i];
-      $('map-card').innerHTML = glossStr(popupHtml(p, i));
+    function ensureLeaflet(cb) {
+      if (typeof L !== 'undefined') { cb(true); return; }
+      const css = document.createElement('link');
+      css.rel = 'stylesheet'; css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(css);
+      const sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';
+      sc.onload = () => cb(typeof L !== 'undefined'); sc.onerror = () => cb(false);
+      document.head.appendChild(sc);
+    }
+    function drawLandBase() {
+      if (landDrawn || !map) return;
+      landDrawn = true;
+      LAND.forEach(poly => L.polygon(poly.map(c => [c[1], c[0]]), { color: '#2f6b4a', weight: 1.5, fillColor: '#1b3b2a', fillOpacity: 1, interactive: false }).addTo(map));
+    }
+    function addTiles() {
+      tileErr = 0;
+      tileLayer = L.tileLayer(TILES[tileIdx][0], Object.assign({ maxZoom: 18, minZoom: 2 }, TILES[tileIdx][1])).addTo(map);
+      tileLayer.on('tileload', () => { tileOk++; });
+      tileLayer.on('tileerror', () => {
+        if (++tileErr >= 6 && tileOk === 0) {
+          map.removeLayer(tileLayer); tileIdx++;
+          if (tileIdx < TILES.length) addTiles(); else drawLandBase();
+        }
+      });
     }
 
     function popupHtml(p, i) {
@@ -630,27 +612,44 @@
     }
     document.querySelectorAll('figure.fig').forEach(loadFigure);
 
-    places.forEach((p, i) => {
-      if (useLeaflet && map) {
+    function buildMap() {
+      map = L.map('map', { scrollWheelZoom: false, worldCopyJump: true }).setView([30, 12], 2);
+      if (getComputedStyle(map.getPane('mapPane')).position !== 'absolute') {
+        const css = document.createElement('link');
+        css.rel = 'stylesheet'; css.href = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(css);
+      }
+      addTiles();
+      map.on('click', () => map.scrollWheelZoom.enable());
+      map.on('mouseout', () => map.scrollWheelZoom.disable());
+      places.forEach((p, i) => {
         p.marker = L.marker(p.ll, {
           icon: L.divIcon({ className: '', html: '<span class="pin' + (p.alt ? ' alt' : '') + '"></span>', iconSize: [18, 18], iconAnchor: [9, 9] }),
           title: p.city, keyboard: true
         }).addTo(map).bindPopup(glossStr(popupHtml(p, i)), { maxWidth: 270, minWidth: 270 });
-      }
 
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'rounded-full border px-4 py-2 text-xs transition hover:bg-white/5 ' + (p.alt ? 'border-sky-400/40 text-sky-300' : 'border-orange-400/40 text-orange-300');
-      b.textContent = p.city.split(',')[0];
-      b.addEventListener('click', () => {
-        if (fallbackOn || !map) { showCard(i); return; }
-        map.flyTo(p.ll, 5, { duration: 1.2 });
-        setTimeout(() => p.marker && p.marker.openPopup(), 1300);
-        $('map').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'rounded-full border px-4 py-2 text-xs transition hover:bg-white/5 ' + (p.alt ? 'border-sky-400/40 text-sky-300' : 'border-orange-400/40 text-orange-300');
+        b.textContent = p.city.split(',')[0];
+        b.addEventListener('click', () => {
+          map.flyTo(p.ll, 5, { duration: 1.2 });
+          setTimeout(() => p.marker.openPopup(), 1300);
+          $('map').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+        });
+        $('map-list').appendChild(b);
       });
-      $('map-list').appendChild(b);
+      const fix = () => map.invalidateSize();
+      window.addEventListener('load', fix);
+      setTimeout(fix, 400); setTimeout(fix, 1500);
+      if ('ResizeObserver' in window) new ResizeObserver(fix).observe($('map'));
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) fix(); }, { threshold: 0.1 }).observe($('map'));
+      setTimeout(() => { if (tileOk === 0) drawLandBase(); }, 8000);
+    }
+    ensureLeaflet(ok => {
+      if (!ok) { removeMapSection(); return; }
+      try { buildMap(); } catch (e) { removeMapSection(); }
     });
-    if (!useLeaflet) showFallback();
 
     // ===== Climate Clock en vivo (API oficial) =====
     const cc = { deadline: null, life: null };
@@ -695,7 +694,7 @@
         }
         if (!cc.deadline) throw new Error('la respuesta no trae el plazo');
         cc.live = true;
-        $('cc-status').textContent = 'Datos en vivo desde la API oficial de climateclock.world.';
+        $('cc-status').textContent = 'Reloj con datos en vivo de climateclock.world.';
         ccRender();
       } catch (e) {
         if (!cc.live) {
@@ -703,7 +702,7 @@
           cc.deadline = new Date(Date.UTC(2026, 0, 1) + (130 / 42) * 365.25 * 86400000);
           cc.life = null;
           $('cc-life').textContent = '13.5%';
-          $('cc-status').innerHTML = 'No se pudo conectar con climateclock.world (' + e.message + '). Se muestra una <strong>estimación local</strong> del plazo (presupuesto de 50% de probabilidad, distinta del reloj oficial) y el último valor publicado del Lifeline (13.5%), sin animación. <a class="text-orange-300 underline underline-offset-4" href="https://climateclock.world" target="_blank" rel="noopener">Abre el reloj oficial</a>.';
+          $('cc-status').textContent = 'Reloj con plazo estimado a partir del presupuesto de carbono.';
           ccRender();
           setTimeout(ccLoad, 30000);
         }

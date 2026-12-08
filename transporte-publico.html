@@ -110,7 +110,7 @@
         <div id="bars" class="reveal space-y-6"></div>
 
         <div id="stats" class="mt-12 grid gap-4 sm:grid-cols-3"></div>
-        <p class="reveal mt-6 text-center text-xs text-gray-400">Los porcentajes suman más de 100%, así que parece que se podía marcar más de una opción. Con 16 personas, cada una pesa 6.25 puntos porcentuales; los resultados describen a quienes respondieron, no a toda la universidad.</p>
+        <p class="reveal mt-6 text-center text-xs text-gray-400">Los porcentajes suman más de 100% porque algunas personas marcaron más de una opción. Con 16 personas, cada una pesa 6.25 puntos porcentuales; los resultados describen a quienes respondieron, no a toda la universidad.</p>
       </div>
     </section>
 
@@ -123,8 +123,6 @@
         <p class="reveal mx-auto mb-12 max-w-2xl text-center text-sm text-gray-400">Qué dicen los datos sobre el transporte, el clima y el aire que respiramos.</p>
         <div id="info-cards" class="grid gap-5 md:grid-cols-2"></div>
 
-        <div id="metro-stats" class="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4"></div>
-        <p class="reveal mt-3 text-center text-xs text-gray-400">Metro de la Ciudad de México. El Metrobús abrió en 2005 y el Metro en 1969.</p>
 
         <h3 class="font-display reveal mb-6 mt-16 text-center text-xl font-bold text-green-100 md:text-2xl">Cómo empezar</h3>
         <div id="tips" class="grid gap-5 sm:grid-cols-3"></div>
@@ -252,10 +250,7 @@
     [
       { i: 'globe', t: 'El transporte y el clima', p: 'A nivel mundial, el transporte genera cerca de 25% de las emisiones de GEI (WRI). En México, los combustibles del transporte produjeron alrededor de 32% de las emisiones de CO₂ en 2021, año en que el país emitió poco más de 714 millones de toneladas de CO₂ equivalente en total (INECC).' },
       { i: 'map-pinned', t: 'En nuestra zona', p: 'En la ZMVM, el transporte privado y público generó más de 53% de los GEI (unos 35.8 millones de toneladas al año), según el Inventario de Emisiones 2020, con una flota de 6.24 millones de vehículos. También es la principal fuente de contaminación del aire de la zona.' },
-      { i: 'scale', t: 'No todos los modos pesan igual', p: 'Según la EEA, el tren es el modo motorizado más eficiente por pasajero-kilómetro y el autobús es el más eficiente de los que van por carretera. Los autos y los aviones emiten más. Caminar y andar en bici se asumen cercanos a cero.' },
-      { i: 'users', t: 'La ocupación lo cambia todo', p: 'La estimación europea supone 1.6 personas por auto. Un auto con más gente reparte sus emisiones, y un autobús casi vacío las concentra: la EEA notó que la eficiencia de los autobuses empeoró entre 2014 y 2018.' },
-      { i: 'heart-pulse', t: 'Salud y ciudad', p: 'Más allá del CO₂, menos autos significa menos contaminación, ruido y espacio dedicado a estacionar. La OMS recomienda a los adultos entre 150 y 300 minutos de actividad física moderada por semana, y caminar o pedalear al transporte ayuda a lograrlo.' },
-      { i: 'building-2', t: 'El ejemplo de la CDMX', p: 'El Metro abrió el 4 de septiembre de 1969. El Metrobús abrió el 19 de junio de 2005 en Avenida Insurgentes como sistema BRT: su Línea 1 sacó de circulación 352 microbuses y autobuses y, según el gobierno capitalino, hacia 2017 llevaba 1.3 millones de personas al día y había evitado 143 mil toneladas de GEI.' }
+      { i: 'scale', t: 'No todos los modos pesan igual', p: 'Según la EEA, el tren es el modo motorizado más eficiente por pasajero-kilómetro y el autobús es el más eficiente de los que van por carretera. Los autos y los aviones emiten más. Caminar y andar en bici se asumen cercanos a cero.' }
     ].forEach((c, i) => {
       const d = document.createElement('div');
       d.className = 'card reveal rounded-xl bg-green-950/40 p-6';
@@ -263,16 +258,6 @@
       d.innerHTML = '<div class="mb-4 flex h-11 w-11 items-center justify-center rounded-full bg-green-400/10 text-green-300">' + icon(c.i) + '</div>' +
         '<h3 class="mb-2 font-bold text-green-100">' + c.t + '</h3><p class="text-sm leading-relaxed text-gray-400">' + c.p + '</p>';
       $('info-cards').appendChild(d);
-    });
-
-    [
-      { n: 12, s: '', l: 'líneas', d: 0 }, { n: 195, s: '', l: 'estaciones', d: 0 },
-      { n: 226, s: ' km', l: 'de red', d: 0 }, { n: 4.5, s: ' M', l: 'personas al día', d: 1 }
-    ].forEach(m => {
-      const d = document.createElement('div');
-      d.className = 'card reveal rounded-xl bg-green-950/40 p-5 text-center';
-      d.innerHTML = '<p class="font-display text-4xl font-bold text-green-300" data-target="' + m.n + '" data-dec="' + m.d + '" data-suffix="' + m.s + '">' + m.n + m.s + '</p><p class="mt-1 text-xs uppercase tracking-wider text-gray-400">' + m.l + '</p>';
-      $('metro-stats').appendChild(d);
     });
 
     [
@@ -300,9 +285,7 @@
       { i: 'triangle-alert', t: 'Seguridad y mantenimiento', b:
         '<p>Mejorar el sistema también es sustentabilidad: nadie cambia de auto a un transporte que percibe inseguro o poco confiable. En mayo de 2021, el colapso de un tramo elevado de la Línea 12 del Metro dejó 26 personas muertas y puso el mantenimiento en el centro del debate público.</p>' },
       { i: 'message-circle-question', t: 'Entre nuestros datos', b:
-        '<p>6 de 16 personas llegan en auto particular y ninguna usa taxi o aplicación. Como los porcentajes suman más de 100%, algunas personas combinan medios. Es una muestra pequeña, pero deja preguntas: ¿qué haría que quienes vienen en auto probaran otra opción (tiempos, seguridad, rutas, horarios)? ¿Y qué le falta al transporte público para ser su primera opción?</p>' },
-      { i: 'ruler', t: 'Ojo con los números', b:
-        '<p>Los datos de eficiencia por modo (EEA) son de Europa, y los de la ZMVM y México vienen de inventarios de años distintos, con definiciones diferentes. Por eso la escena de esta página compara modos de forma cualitativa y no con cifras de gramos por kilómetro: no encontré cifras comparables y verificadas para los modos de la Ciudad de México.</p>' }
+        '<p>6 de 16 personas llegan en auto particular y ninguna usa taxi o aplicación. Como los porcentajes suman más de 100%, algunas personas combinan medios. Es una muestra pequeña, pero deja preguntas: ¿qué haría que quienes vienen en auto probaran otra opción (tiempos, seguridad, rutas, horarios)? ¿Y qué le falta al transporte público para ser su primera opción?</p>' }
     ].forEach((a, i) => {
       const d = document.createElement('details');
       d.className = 'acc reveal';
@@ -442,7 +425,6 @@
       ['UC', 'Universidad de la Comunicación, donde se aplicó la encuesta.'],
       ['CDMX', 'Ciudad de México.'],
       ['ZMVM', 'Zona Metropolitana del Valle de México: la Ciudad de México y municipios conurbados.'],
-      ['BRT', 'Bus Rapid Transit (Autobús de Tránsito Rápido): autobuses con carril exclusivo, como el Metrobús.'],
       ['EEA', 'European Environment Agency (Agencia Europea de Medio Ambiente).'],
       ['GEI', 'Gases de efecto invernadero.'],
       ['INECC', 'Instituto Nacional de Ecología y Cambio Climático, que reporta el inventario de emisiones de México.'],
@@ -498,8 +480,6 @@
       ['The Logistics World: emisiones del transporte en México', 'https://thelogisticsworld.com/transporte/combustible-para-transportes-genera-32-de-las-emisiones-de-co2-en-mexico'],
       ['Gobierno de la CDMX: el Metro', 'https://mexicocity.cdmx.gob.mx/?p=26'],
       ['Gobierno de la CDMX: el Metrobús', 'https://mexicocity.cdmx.gob.mx/e/getting-around/metrobus/'],
-      ['Gobierno de la CDMX: Línea 7 del Metrobús (datos de la Línea 1)', 'https://www.obras.cdmx.gob.mx/storage/app/media/uploaded-files/sobse-informe-pormenorizado-construccion-linea-7-del-metrobus.pdf'],
-      ['Expansión: mapa del Metro CDMX', 'https://politica.expansion.mx/cdmx/2022/07/08/mapa-metro-cdmx'],
       ['N+: 57 años del Metro', 'https://www.nmas.com.mx/movilidad/transporte-publico/aniversario-metro-cdmx-como-era-antes-asi-ha-cambiado-57-anos-transporte-publico/']
     ].forEach(([t, u]) => {
       const li = document.createElement('li');
